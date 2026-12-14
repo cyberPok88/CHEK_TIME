@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>ChekTime · menú por espacios de trabajo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--canvas); color: hsl(var(--fg));
+    -webkit-font-smoothing: antialiased; padding: 22px;
+    transition: background .2s ease;
+  }
+
+  /* ══ TOKENS · PETRÓLEO ══════════════════════════════════════════════ */
+  body[data-paleta="petroleo"] {
+    --canvas: #eef0f3;
+    --bg: 180 20% 98%; --surface: 0 0% 100%; --surface2: 180 18% 95%;
+    --fg: 200 30% 12%; --muted: 200 10% 42%;
+    --primary: 178 64% 26%; --primary-fg: 0 0% 100%; --primary-soft: 178 42% 94%;
+    --success: 152 58% 34%; --success-soft: 152 50% 94%;
+    --warning: 36 88% 44%; --warning-soft: 38 92% 94%;
+    --border: 180 14% 88%;
+  }
+  body[data-paleta="petroleo"][data-mode="dark"] {
+    --canvas: #0d1315;
+    --bg: 195 26% 8%; --surface: 197 22% 11%; --surface2: 197 20% 14%;
+    --fg: 180 16% 93%; --muted: 190 10% 62%;
+    --primary: 178 56% 46%; --primary-fg: 190 60% 6%; --primary-soft: 178 30% 18%;
+    --success: 152 46% 60%; --success-soft: 152 30% 18%;
+    --warning: 38 90% 62%; --warning-soft: 36 40% 20%;
+    --border: 195 16% 20%;
+  }
+
+  /* ══ TOKENS · ÍNDIGO ════════════════════════════════════════════════ */
+  body[data-paleta="indigo"] {
+    --canvas: #eef0f4;
+    --bg: 240 25% 99%; --surface: 0 0% 100%; --surface2: 240 22% 96%;
+    --fg: 240 28% 14%; --muted: 240 9% 45%;
+    --primary: 245 58% 47%; --primary-fg: 0 0% 100%; --primary-soft: 245 46% 95%;
+    --success: 160 60% 34%; --success-soft: 160 46% 93%;
+    --warning: 36 88% 44%; --warning-soft: 38 92% 94%;
+    --border: 240 16% 90%;
+  }
+  body[data-paleta="indigo"][data-mode="dark"] {
+    --canvas: #0d0d16;
+    --bg: 245 24% 9%; --surface: 245 20% 12%; --surface2: 245 18% 15%;
+    --fg: 245 16% 93%; --muted: 245 10% 66%;
+    --primary: 245 74% 68%; --primary-fg: 245 60% 8%; --primary-soft: 245 30% 22%;
+    --success: 160 50% 60%; --success-soft: 160 30% 18%;
+    --warning: 36 90% 62%; --warning-soft: 36 40% 20%;
+    --border: 245 16% 21%;
+  }
+
+  /* ── CONTROLES DEL MOCKUP ──────────────────────────────────────────── */
+  .controls {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 16px;
+    font-size: 11.5px; color: #5b6674; font-weight: 700;
+  }
+  body[data-tema="dark"] .controls { color: #8b95a1; }
+  .controls .lbl { opacity: .8; margin-right: 2px; }
+  .controls .sep { width: 1px; height: 18px; background: currentColor; opacity: .25; margin: 0 7px; }
+  .controls button {
+    font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    padding: 6px 11px; border-radius: 8px; border: 1px solid #dbdfe5;
+    background: #fff; color: #4a5563;
+  }
+  body[data-tema="dark"] .controls button { background: #171c22; border-color: #29313a; color: #98a3b0; }
+  .controls button.on { background: #14181d; color: #fff; border-color: #14181d; }
+  body[data-tema="dark"] .controls button.on { background: #e8edf2; color: #10151a; border-color: #e8edf2; }
+  .controls .note { margin-left: auto; font-weight: 500; opacity: .6; }
+
+  /* ── SHELL ─────────────────────────────────────────────────────────── */
+  .app {
+    display: grid; grid-template-columns: 252px 1fr;
+    background: hsl(var(--bg)); border-radius: 14px; overflow: hidden;
+    border: 1px solid hsl(var(--border)); min-height: 760px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 30px 60px -40px rgba(16,24,40,.45);
+  }
+
+  .sidebar { background: hsl(var(--surface2)); border-right: 1px solid hsl(var(--border)); display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 9px; padding: 15px 16px; border-bottom: 1px solid hsl(var(--border)); }
+  .brand .mark { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: hsl(var(--primary)); color: hsl(var(--primary-fg)); font-size: 12px; font-weight: 800; }
+  .brand b { font-size: 14px; letter-spacing: -.01em; }
+  .brand span { display: block; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: hsl(var(--muted)); font-weight: 800; margin-top: 1px; }
+
+  .nav { padding: 10px 10px 14px; overflow-y: auto; flex: 1; }
+  .nav .ini { display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 8px; font-size: 13px; font-weight: 700; color: hsl(var(--muted)); cursor: pointer; }
+  .nav .ini:hover { background: hsl(var(--surface)); color: hsl(var(--fg)); }
+  .nav .ini.on { background: hsl(var(--surface)); color: hsl(var(--primary)); }
+
+  .grp { margin-top: 12px; }
+  .grp > .gt {
+    display: flex; align-items: center; gap: 8px; padding: 6px 9px; width: 100%;
+    border: 0; background: none; cursor: pointer; font-family: inherit; text-align: left;
+    font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: hsl(var(--muted));
+  }
+  .grp > .gt:hover { color: hsl(var(--fg)); }
+  .grp > .gt .gi { width: 15px; height: 15px; flex: none; opacity: .85; }
+  .grp > .gt .cnt { margin-left: auto; font-size: 9.5px; opacity: .55; letter-spacing: 0; }
+
+  .items { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+  .item {
+    display: flex; align-items: center; gap: 8px; padding: 7px 9px 7px 26px; border-radius: 7px;
+    font-size: 12.5px; font-weight: 600; color: hsl(var(--muted)); cursor: pointer;
+  }
+  .item:hover { background: hsl(var(--surface)); color: hsl(var(--fg)); }
+  .item.on { background: hsl(var(--surface)); color: hsl(var(--primary)); font-weight: 700; box-shadow: inset 2px 0 0 hsl(var(--primary)); }
+  .item .si { width: 13px; height: 13px; flex: none; opacity: .7; }
+  .item.on .si { opacity: 1; }
+  .item .st { margin-left: auto; width: 5px; height: 5px; border-radius: 50%; flex: none; }
+  .st-plan { background: hsl(var(--muted) / .45); }
+  .st-dev { background: hsl(var(--warning)); }
+  .st-ok { background: hsl(var(--success)); }
+
+  .side-foot { border-top: 1px solid hsl(var(--border)); padding: 11px 16px; display: flex; align-items: center; gap: 8px; }
+  .ava { width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 10px; font-weight: 800; background: hsl(var(--primary-soft)); color: hsl(var(--primary)); }
+  .side-foot .nm { font-size: 11.5px; font-weight: 700; }
+  .side-foot .rl { font-size: 9.5px; color: hsl(var(--muted)); font-weight: 600; }
+
+  /* ── MAIN ──────────────────────────────────────────────────────────── */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .topbar { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: hsl(var(--surface)); border-bottom: 1px solid hsl(var(--border)); }
+  .crumbs { font-size: 11.5px; color: hsl(var(--muted)); font-weight: 700; }
+  .crumbs b { color: hsl(var(--fg)); font-size: 13.5px; display: block; letter-spacing: -.01em; margin-top: 1px; }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .chip { font-size: 10.5px; font-weight: 700; color: hsl(var(--muted)); border: 1px solid hsl(var(--border)); padding: 5px 9px; border-radius: 999px; background: hsl(var(--bg)); }
+  .ico { width: 30px; height: 30px; border-radius: 8px; border: 1px solid hsl(var(--border)); background: hsl(var(--bg)); display: grid; place-items: center; color: hsl(var(--muted)); }
+
+  .content { padding: 20px; overflow-y: auto; }
+
+  .hello h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.025em; }
+  .hello p { margin: 3px 0 0; font-size: 12.5px; color: hsl(var(--muted)); font-weight: 500; }
+
+  .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; margin-top: 16px; }
+  .qcard {
+    text-align: left; font-family: inherit; cursor: pointer; background: hsl(var(--surface));
+    border: 1px solid hsl(var(--border)); border-radius: 12px; padding: 13px 14px;
+    display: flex; flex-direction: column; gap: 7px; color: inherit;
+  }
+  .qcard:hover { border-color: hsl(var(--primary) / .55); box-shadow: 0 8px 20px -16px hsl(var(--primary)); }
+  .qcard .qi { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: hsl(var(--primary-soft)); color: hsl(var(--primary)); }
+  .qcard .qn { font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+  .qcard .qs { font-size: 11px; color: hsl(var(--muted)); font-weight: 600; line-height: 1.35; }
+
+  .line { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 11.5px; color: hsl(var(--muted)); font-weight: 600; }
+  .line b { color: hsl(var(--fg)); font-weight: 700; }
+  .line .dotsep { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .4; }
+
+  .prog { margin-top: 16px; background: hsl(var(--surface)); border: 1px solid hsl(var(--border)); border-radius: 10px; padding: 11px 14px; }
+  .prog .pt { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: hsl(var(--muted)); }
+  .prog .pb { margin-top: 8px; height: 5px; border-radius: 99px; background: hsl(var(--border)); overflow: hidden; }
+  .prog .pb i { display: block; height: 100%; width: 0%; background: hsl(var(--success)); }
+
+  /* vista ACTUAL: las cuatro fichas de cuenta */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+  .kpi { background: hsl(var(--surface)); border: 1px solid hsl(var(--border)); border-radius: 10px; padding: 12px 13px; }
+  .kpi .t { font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: hsl(var(--muted)); }
+  .kpi .v { font-size: 19px; font-weight: 800; letter-spacing: -.02em; margin-top: 5px; }
+  .kpi .d { font-size: 10.5px; color: hsl(var(--muted)); font-weight: 600; margin-top: 2px; }
+
+  .advance { margin-top: 16px; }
+  .advance .at { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: hsl(var(--muted)); margin-bottom: 8px; }
+  .adv { border: 1px solid hsl(var(--border)); border-radius: 10px; overflow: hidden; background: hsl(var(--surface)); margin-bottom: 8px; }
+  .adv .ah { padding: 7px 12px; border-bottom: 1px solid hsl(var(--border)); font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: hsl(var(--muted)); }
+  .adv .ar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid hsl(var(--border)); font-size: 12.5px; font-weight: 600; }
+  .adv .ar:last-child { border-bottom: 0; }
+  .adv .ar .rt { margin-left: auto; font-family: ui-monospace, monospace; font-size: 10px; color: hsl(var(--muted)); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+  .badge::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+  .b-plan { background: hsl(var(--surface2)); color: hsl(var(--muted)); }
+  .b-dev { background: hsl(var(--warning-soft)); color: hsl(var(--warning)); }
+  .b-ok { background: hsl(var(--success-soft)); color: hsl(var(--success)); }
+
+  /* placeholder de pantalla */
+  .ph { max-width: 560px; }
+  .ph .k { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: hsl(var(--muted)); }
+  .ph h2 { margin: 4px 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+  .ph p { margin: 0; font-size: 12.5px; color: hsl(var(--muted)); font-weight: 500; line-height: 1.5; }
+  .ph .box { margin-top: 14px; border: 1px solid hsl(var(--border)); background: hsl(var(--surface)); border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ph .box .l { font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: hsl(var(--muted)); }
+  .ph .box .v { font-family: ui-monospace, monospace; font-size: 11.5px; margin-top: 3px; }
+  .back { margin-top: 16px; font-size: 11.5px; font-weight: 700; color: hsl(var(--primary)); background: none; border: 0; cursor: pointer; padding: 0; }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+</style>
+</head>
+<body data-paleta="petroleo" data-tema="light">
+
+  <div class="controls">
+    <span class="lbl">Perfil:</span>
+    <button data-rol="superadmin">Superadmin</button>
+    <button data-rol="administrador" class="on">Dueño / Administrador</button>
+    <button data-rol="rh">RH</button>
+    <button data-rol="supervisor">Supervisor</button>
+    <button data-rol="trabajador">Trabajador</button>
+    <span class="sep"></span>
+    <span class="lbl">Menú:</span>
+    <button data-menu="actual">Actual · 9 módulos</button>
+    <button data-menu="espacios" class="on">Propuesto · 5 espacios</button>
+    <span class="sep"></span>
+    <button data-p="petroleo" class="on">Petróleo</button>
+    <button data-p="indigo">Índigo</button>
+    <button data-mode="light" class="on">Claro</button>
+    <button data-mode="dark">Oscuro</button>
+    <span class="note">ChekTime · mockup · datos ficticios</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">✓</div>
+        <div><b>ChekTime</b><span id="empresa">Laboratorios Delta</span></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot">
+        <div class="ava" id="ava">AR</div>
+        <div><div class="nm" id="quien">Ana Ríos</div><div class="rl" id="puesto">Dueña</div></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="crumbs" id="crumbs"></div>
+        <div class="top-right">
+          <span class="chip" id="chip-rol"></span>
+          <div class="ico">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="ico">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 8h14M5 16h14"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="content" id="contenido"></div>
+    </div>
+  </div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// DATOS · 13 pantallas del catálogo real (Guía 0.4) + a qué espacio pertenecen
+// ─────────────────────────────────────────────────────────────────────────────
+const PANTALLAS = {
+  configuracion: { nombre: 'Configuración',       sub: 'Datos fiscales y reglas',      espacio: 'administracion', modulo: 'Plataforma',   icono: 'sliders' },
+  seguridad:     { nombre: 'Usuarios y permisos', sub: 'Invita y ajusta permisos',     espacio: 'administracion', modulo: 'Seguridad',    icono: 'shield'  },
+  empleados:     { nombre: 'Empleados',           sub: 'Altas, datos y bajas',         espacio: 'equipo',         modulo: 'Personal',     icono: 'users'   },
+  turnos:        { nombre: 'Turnos y horarios',   sub: 'Horarios y patrones',          espacio: 'equipo',         modulo: 'Tiempo',       icono: 'calendar'},
+  canales:       { nombre: 'Canales de captura',  sub: 'Reloj, kiosco y app',          espacio: 'equipo',         modulo: 'Tiempo',       icono: 'wifi'    },
+  marcajes:      { nombre: 'Marcajes',            sub: 'Asistencia del día',           espacio: 'jornada',        modulo: 'Tiempo',       icono: 'clock'   },
+  incidencias:   { nombre: 'Incidencias',         sub: 'Retardos, faltas y permisos',  espacio: 'cumplimiento',   modulo: 'Incidencias',  icono: 'alert'   },
+  correcciones:  { nombre: 'Correcciones',        sub: 'Ajusta un marcaje olvidado',   espacio: 'jornada',        modulo: 'Incidencias',  icono: 'pencil'  },
+  cortes:        { nombre: 'Cortes de periodo',   sub: 'Cierra el periodo',            espacio: 'cumplimiento',   modulo: 'Cálculo',      icono: 'range'   },
+  acuerdos:      { nombre: 'Acuerdos firmados',   sub: 'Firma de la jornada',          espacio: 'cumplimiento',   modulo: 'Cumplimiento', icono: 'file'    },
+  auditoria:     { nombre: 'Auditoría',           sub: 'Quién cambió qué',             espacio: 'cumplimiento',   modulo: 'Cumplimiento', icono: 'list'    },
+  exportaciones: { nombre: 'Exportaciones',       sub: 'Evidencia para inspección',    espacio: 'analisis',       modulo: 'Exportación',  icono: 'download'},
+  reportes:      { nombre: 'Reportes',            sub: 'Horas por persona',            espacio: 'analisis',       modulo: 'Reportería',   icono: 'chart'   },
+};
+
+// Orden en que se muestran los espacios y los módulos (el del catálogo).
+const ESPACIOS = [
+  { id: 'jornada',        nombre: 'Mi jornada',    icono: 'clock'     },
+  { id: 'equipo',         nombre: 'Equipo',        icono: 'users'     },
+  { id: 'cumplimiento',   nombre: 'Cumplimiento',  icono: 'shield'    },
+  { id: 'analisis',       nombre: 'Análisis',      icono: 'chart'     },
+  { id: 'administracion', nombre: 'Administración',icono: 'settings'  },
+];
+const MODULOS = ['Plataforma','Seguridad','Personal','Tiempo','Incidencias','Cálculo','Cumplimiento','Exportación','Reportería'];
+const ICONO_MODULO = { Plataforma:'settings', Seguridad:'shield', Personal:'users', Tiempo:'clock', Incidencias:'alert', 'Cálculo':'range', Cumplimiento:'file', 'Exportación':'download', 'Reportería':'chart' };
+
+// Permisos reales sembrados por la 0.4: cada rol ve estos href y ningún otro.
+const ROLES = {
+  superadmin:    { nombre: 'Superadmin',            puesto: 'Plataforma',              persona: 'Bruno P.',    pantallas: ['configuracion','seguridad','empleados','turnos','marcajes','canales','incidencias','correcciones','cortes','acuerdos','auditoria','exportaciones','reportes'], alcance: 'todos', centro: 'Plataforma' },
+  administrador: { nombre: 'Dueño / Administrador', puesto: 'Dirección',               persona: 'Ana Ríos',    pantallas: ['configuracion','seguridad','empleados','turnos','marcajes','canales','incidencias','correcciones','cortes','acuerdos','auditoria','exportaciones','reportes'], alcance: 'todos', centro: 'Planta Norte' },
+  rh:            { nombre: 'Recursos Humanos',      puesto: 'RH',                      persona: 'Sofía Vidal', pantallas: ['empleados','turnos','marcajes','incidencias','correcciones','cortes','exportaciones','reportes'], alcance: 'área', centro: 'Planta Norte' },
+  supervisor:    { nombre: 'Supervisor',            puesto: 'Supervisión',             persona: 'Luis Fuentes',pantallas: ['empleados','turnos','marcajes','incidencias','correcciones','reportes'], alcance: 'centro', centro: 'Planta Norte' },
+  trabajador:    { nombre: 'Trabajador',            puesto: 'Operación',               persona: 'Marco Cortés',pantallas: ['marcajes','correcciones'], alcance: 'propios', centro: 'Planta Norte' },
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ICONOS · trazo, 24×24, 1.8 — cinco de espacio y trece de pantalla
+// ─────────────────────────────────────────────────────────────────────────────
+const P = {
+  clock:    '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
+  users:    '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19v-1.2A4.3 4.3 0 0 1 7.8 13.5h2.4a4.3 4.3 0 0 1 4.3 4.3V19"/><path d="M16.5 5.6a3 3 0 0 1 0 5.8M20.5 19v-1a3.6 3.6 0 0 0-2.6-3.4"/>',
+  shield:   '<path d="M12 3.2 19 6v5.4c0 4.1-2.9 7.2-7 9.4-4.1-2.2-7-5.3-7-9.4V6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/>',
+  chart:    '<path d="M4 20V10M10 20V4.5M16 20v-6.5M22 20H2"/>',
+  settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="17" r="2.1"/>',
+  home:     '<path d="M4 10.6 12 4l8 6.6V20h-5v-5H9v5H4z"/>',
+  calendar: '<rect x="3.6" y="5.5" width="16.8" height="15" rx="2.4"/><path d="M3.6 10h16.8M8.4 3v4M15.6 3v4"/>',
+  wifi:     '<path d="M4.5 12.4a10 10 0 0 1 15 0M7.6 15.6a5.6 5.6 0 0 1 8.8 0"/><circle cx="12" cy="19" r="1.3"/>',
+  alert:    '<path d="M12 4.4 21 19H3z"/><path d="M12 10v3.6M12 16.6v.1"/>',
+  pencil:   '<path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M14.5 5.5 18.5 9.5"/>',
+  range:    '<rect x="3.6" y="6.5" width="16.8" height="14" rx="2.2"/><path d="M3.6 11h16.8M8 3.5v4M16 3.5v4"/>',
+  file:     '<path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5V9h5"/><path d="M9.2 14.4l1.9 1.9 3.4-3.6"/>',
+  list:     '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>',
+  download: '<path d="M12 4v10M8 10.4l4 4 4-4M4.5 19.5h15"/>',
+};
+const svg = (n, cls = '') =>
+  `<svg class="${cls}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n] || P.home}</svg>`;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ESTADO
+// ─────────────────────────────────────────────────────────────────────────────
+const estado = { rol: 'administrador', menu: 'espacios', activo: null, cerrados: [] };
+const rol = () => ROLES[estado.rol];
+const mios = () => rol().pantallas.map((k) => [k, PANTALLAS[k]]);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SIDEBAR
+// ─────────────────────────────────────────────────────────────────────────────
+function pintarNav() {
+  const nav = document.getElementById('nav');
+  const partes = [];
+
+  partes.push(`<div class="ini ${estado.activo === null ? 'on' : ''}" data-inicio>${svg('home', 'si')}Inicio</div>`);
+
+  const grupos = estado.menu === 'espacios'
+    ? ESPACIOS.map((e) => [e.id, e.nombre, e.icono, mios().filter(([, p]) => p.espacio === e.id)])
+    : MODULOS.map((m) => [m, m, ICONO_MODULO[m], mios().filter(([, p]) => p.modulo === m)]);
+
+  for (const [id, nombre, icono, items] of grupos) {
+    if (!items.length) continue;                       // un grupo sin pantallas no existe
+    const abierto = !estado.cerrados.includes(id);
+    partes.push(`<div class="grp">
+      <button class="gt" data-grupo="${id}">${svg(icono, 'gi')}<span>${nombre}</span><span class="cnt">${items.length}</span></button>
+      ${abierto ? `<div class="items">${items.map(([k, p]) => `
+        <div class="item ${estado.activo === k ? 'on' : ''}" data-pantalla="${k}">
+          ${svg(p.icono, 'si')}<span>${p.nombre}</span>
+          <span class="st st-${p.estado === 'en_desarrollo' ? 'dev' : p.estado === 'disponible' ? 'ok' : 'plan'}" title="Planificado"></span>
+        </div>`).join('')}</div>` : ''}
+    </div>`);
+  }
+
+  nav.innerHTML = partes.join('');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HOME
+// ─────────────────────────────────────────────────────────────────────────────
+function accesosRapidos() {
+  const items = mios();
+  const primeros = [];
+  const vistos = new Set();
+  for (const e of ESPACIOS) {
+    const p = items.find(([, x]) => x.espacio === e.id);
+    if (p) { primeros.push(p); vistos.add(p[0]); }
+  }
+  const resto = items.filter(([k]) => !vistos.has(k));
+  return [...primeros, ...resto].slice(0, 4);
+}
+
+function pantallaHome() {
+  const r = rol();
+  const total = mios().length;
+  const listas = mios().filter(([, p]) => p.estado === 'disponible').length;
+
+  if (estado.menu === 'actual') {
+    return `
+      <div class="hello">
+        <h1>Hola, ${r.persona.split(' ')[0]}</h1>
+        <p>Este es el estado real de tu cuenta y de las pantallas que tu rol puede abrir.</p>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="t">Rol</div><div class="v">${r.nombre}</div><div class="d">nivel jerárquico</div></div>
+        <div class="kpi"><div class="t">Alcance de datos</div><div class="v">${r.alcance}</div><div class="d">${r.centro}</div></div>
+        <div class="kpi"><div class="t">Pantallas habilitadas</div><div class="v">${total}</div><div class="d">${new Set(mios().map(([, p]) => p.modulo)).size} módulos</div></div>
+        <div class="kpi"><div class="t">Acciones permitidas</div><div class="v">${total + 5}</div><div class="d">cruzan permiso por pantalla</div></div>
+      </div>
+
+      <div class="advance">
+        <div class="at">Mapa de avance · ${listas} de ${total} disponibles</div>
+        ${MODULOS.map((m) => {
+          const its = mios().filter(([, p]) => p.modulo === m);
+          if (!its.length) return '';
+          return `<div class="adv"><div class="ah">${m}</div>${its.map(([, p]) => `
+            <div class="ar"><span>${p.nombre}</span><span class="rt">/dashboard/${Object.keys(PANTALLAS).find((k) => PANTALLAS[k] === p)}</span><span class="badge b-plan">Planificado</span></div>`).join('')}</div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  return `
+    <div class="hello">
+      <h1>Buen día, ${r.persona.split(' ')[0]}</h1>
+      <p>Lo que haces seguido, a un clic. ${total === 2 ? 'Tu jornada se resuelve en dos pantallas.' : 'El menú completo está a la izquierda.'}</p>
+    </div>
+
+    <div class="quick">
+      ${accesosRapidos().map(([k, p]) => `
+        <button class="qcard" data-pantalla="${k}">
+          <span class="qi">${svg(p.icono)}</span>
+          <span class="qn">${p.nombre}</span>
+          <span class="qs">${p.sub}</span>
+        </button>`).join('')}
+    </div>
+
+    <div class="line">
+      <span><b>${r.nombre}</b></span><span class="dotsep"></span>
+      <span>Alcance <b>${r.alcance}</b></span><span class="dotsep"></span>
+      <span><b>${r.centro}</b></span><span class="dotsep"></span>
+      <span>${total} pantallas habilitadas</span>
+    </div>
+
+    <div class="prog">
+      <div class="pt"><span>En construcción</span><span>${listas} de ${total} listas</span></div>
+      <div class="pb"><i style="width:${Math.round((listas / total) * 100)}%"></i></div>
+    </div>`;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PLACEHOLDER DE PANTALLA
+// ─────────────────────────────────────────────────────────────────────────────
+function pantallaPlaceholder(k) {
+  const p = PANTALLAS[k];
+  const espacio = ESPACIOS.find((e) => e.id === p.espacio);
+  return `
+    <div class="ph">
+      <div class="k">${estado.menu === 'espacios' ? espacio.nombre : p.modulo}</div>
+      <h2>${p.nombre}</h2>
+      <p>Esta pantalla está en el catálogo y todavía no se construye. Llega con la guía de su módulo.</p>
+      <div class="box">
+        <div><div class="l">Ruta</div><div class="v">/dashboard/${k}</div></div>
+        <div><div class="l">Estado en el catálogo</div><div class="v">planificado</div></div>
+      </div>
+      <div style="margin-top:12px"><span class="badge b-plan">Planificado</span></div>
+      <button class="back" data-inicio>← Volver a Inicio</button>
+    </div>`;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PINTAR
+// ─────────────────────────────────────────────────────────────────────────────
+function pintar() {
+  const r = rol();
+  document.getElementById('empresa').textContent = 'Laboratorios Delta';
+  document.getElementById('quien').textContent = r.persona;
+  document.getElementById('puesto').textContent = r.puesto;
+  document.getElementById('ava').textContent = r.persona.split(' ').map((x) => x[0]).slice(0, 2).join('');
+  document.getElementById('chip-rol').textContent = r.nombre;
+
+  const p = estado.activo ? PANTALLAS[estado.activo] : null;
+  const contexto = !p ? 'Inicio' : estado.menu === 'espacios'
+    ? ESPACIOS.find((e) => e.id === p.espacio).nombre
+    : p.modulo;
+  document.getElementById('crumbs').innerHTML = `${contexto}<b>${p ? p.nombre : 'Inicio'}</b>`;
+  document.getElementById('contenido').innerHTML = p ? pantallaPlaceholder(estado.activo) : pantallaHome();
+
+  pintarNav();
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-rol],[data-menu],[data-p],[data-mode],[data-grupo],[data-pantalla],[data-inicio]');
+  if (!t) return;
+
+  if (t.dataset.rol) { estado.rol = t.dataset.rol; estado.activo = null; estado.cerrados = []; }
+  if (t.dataset.menu) { estado.menu = t.dataset.menu; estado.activo = null; estado.cerrados = []; }
+  if (t.dataset.p) document.body.dataset.paleta = t.dataset.p;
+  if (t.dataset.mode) document.body.dataset.tema = t.dataset.mode;
+  if (t.dataset.grupo) {
+    const id = t.dataset.grupo;
+    estado.cerrados = estado.cerrados.includes(id)
+      ? estado.cerrados.filter((x) => x !== id)
+      : [...estado.cerrados, id];
+  }
+  if (t.dataset.pantalla) estado.activo = t.dataset.pantalla;
+  if (t.hasAttribute('data-inicio')) estado.activo = null;
+
+  document.querySelectorAll('[data-rol]').forEach((b) => b.classList.toggle('on', b.dataset.rol === estado.rol));
+  document.querySelectorAll('[data-menu]').forEach((b) => b.classList.toggle('on', b.dataset.menu === estado.menu));
+  document.querySelectorAll('[data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === document.body.dataset.paleta));
+  document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === document.body.dataset.tema));
+
+  pintar();
+});
+
+pintar();
+</script>
+</body>
+</html>

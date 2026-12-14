@@ -1,0 +1,113 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:23:59 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 195
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="NmEyZmVjZWM5YTRmMTQ2ZTdiMDI0YmJmYmIxZjA1N2E=", stale="false", opaque="", domain="::"
+Content-Type: application/json
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 03:24:00 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 1916
+Connection: close
+Content-Type: application/json
+
+{
+	"AcsEvent":	{
+		"searchID":	"sonda-ev",
+		"totalMatches":	52,
+		"responseStatusStrg":	"MORE",
+		"numOfMatches":	15,
+		"InfoList":	[{
+				"major":	3,
+				"minor":	112,
+				"time":	"2026-12-13T03:21:12+08:00",
+				"remoteHostAddr":	"192.168.0.237",
+				"serialNo":	52
+			}, {
+				"major":	3,
+				"minor":	80,
+				"time":	"2026-12-13T03:14:56+08:00",
+				"serialNo":	51
+			}, {
+				"major":	2,
+				"minor":	1031,
+				"time":	"2026-12-13T03:14:50+08:00",
+				"serialNo":	50
+			}, {
+				"major":	2,
+				"minor":	39,
+				"time":	"2026-12-13T03:14:41+08:00",
+				"serialNo":	49
+			}, {
+				"major":	3,
+				"minor":	80,
+				"time":	"2026-12-13T03:14:04+08:00",
+				"serialNo":	48
+			}, {
+				"major":	2,
+				"minor":	1106,
+				"time":	"2026-12-13T01:41:43+08:00",
+				"serialNo":	47
+			}, {
+				"major":	2,
+				"minor":	39,
+				"time":	"2026-12-13T01:41:23+08:00",
+				"serialNo":	46
+			}, {
+				"major":	2,
+				"minor":	1031,
+				"time":	"2026-12-13T01:41:23+08:00",
+				"serialNo":	45
+			}, {
+				"major":	1,
+				"minor":	1028,
+				"time":	"2026-12-13T01:41:23+08:00",
+				"serialNo":	44
+			}, {
+				"major":	5,
+				"minor":	22,
+				"time":	"2026-12-13T01:41:20+08:00",
+				"doorNo":	1,
+				"serialNo":	43
+			}, {
+				"major":	2,
+				"minor":	1024,
+				"time":	"2026-12-13T01:41:20+08:00",
+				"serialNo":	42
+			}, {
+				"major":	3,
+				"minor":	1038,
+				"time":	"2026-12-12T09:00:01+08:00",
+				"serialNo":	41
+			}, {
+				"major":	3,
+				"minor":	80,
+				"time":	"2026-12-12T08:57:36+08:00",
+				"serialNo":	40
+			}, {
+				"major":	5,
+				"minor":	22,
+				"time":	"2026-12-12T08:57:30+08:00",
+				"doorNo":	1,
+				"serialNo":	39
+			}, {
+				"major":	5,
+				"minor":	38,
+				"time":	"2026-12-12T08:57:25+08:00",
+				"cardType":	1,
+				"name":	"ulises",
+				"cardReaderNo":	1,
+				"doorNo":	1,
+				"employeeNoString":	"1",
+				"serialNo":	37,
+				"userType":	"normal",
+				"currentVerifyMode":	"cardOrFpOrPw"
+			}]
+	}
+}

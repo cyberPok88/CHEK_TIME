@@ -1,0 +1,28 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:23:48 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 235
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="YmNkZTZiMTAxOGNmZDk1M2JmZDM3ZDI3NDE1OTVlOTk=", stale="false", opaque="", domain="::"
+Content-Type: application/xml
+
+HTTP/1.1 404 Not Found
+Date: Sun, 13 Dec 2026 03:23:48 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 401
+Connection: close
+Content-Type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<ResponseStatus version="1.0" xmlns="http://www.hikvision.com/ver10/XMLSchema">
+<requestURL></requestURL>
+<statusCode>4</statusCode>
+<statusString>Invalid Operation</statusString>
+<subStatusCode>methodNotAllowed</subStatusCode>
+<errorCode>1073741828</errorCode>
+<errorMsg>HTTP method is not allowed:Method and protocol do not match</errorMsg>
+</ResponseStatus>

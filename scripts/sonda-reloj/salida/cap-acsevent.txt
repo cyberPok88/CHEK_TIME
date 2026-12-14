@@ -1,0 +1,156 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:24:26 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 195
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="YTdlMDFhMGQwZTI3OWM3NmRlOGIxYmJiOTQ2NGM1ZWQ=", stale="false", opaque="", domain="::"
+Content-Type: application/json
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 03:24:26 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 2550
+Connection: close
+Content-Type: application/json
+
+{
+	"AcsEvent":	{
+		"AcsEventCond":	{
+			"searchID":	{
+				"@min":	1,
+				"@max":	64
+			},
+			"searchResultPosition":	{
+				"@min":	0,
+				"@max":	150000
+			},
+			"maxResults":	{
+				"@min":	1,
+				"@max":	30
+			},
+			"major":	{
+				"@opt":	"0,1,2,3,5"
+			},
+			"minorAlarm":	{
+				"@opt":	"1034,1035,1036,1028,1029,1032,1033"
+			},
+			"minorException":	{
+				"@opt":	"38,39,1024,1031,1032,1064,1065,1033,1034,1039,1040"
+			},
+			"minorOperation":	{
+				"@opt":	"80,90,93,94,112,113,118,119,121,122,123,126,134,135,240,241,311,312,1024,1025,1026,1027,1028,1029,1030,1031,1034,1036,1038,1049,1050,1057,1058,1071,1072,1073,1074,1075,9729,1055,1056,1078"
+			},
+			"minorEvent":	{
+				"@opt":	"1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,31,32,33,34,35,36,37,38,39,49,94,117,130,132,151,152,155,164,168,181,193,159,160,2,3,4,5,40,41,42,43,44,45,46,47,48,153,154,175,176,208,212,29,30,162,169,119,163,170,156,157,217"
+			},
+			"startTime":	{
+				"@min":	1,
+				"@max":	32
+			},
+			"endTime":	{
+				"@min":	1,
+				"@max":	32
+			},
+			"cardNo":	{
+				"@min":	1,
+				"@max":	20
+			},
+			"name":	{
+				"@min":	0,
+				"@max":	32
+			},
+			"picEnable":	"true,false",
+			"beginSerialNo":	{
+				"@min":	1,
+				"@max":	3000000000
+			},
+			"endSerialNo":	{
+				"@min":	1,
+				"@max":	3000000000
+			},
+			"employeeNoString":	{
+				"@min":	1,
+				"@max":	32
+			},
+			"timeReverseOrder":	"true"
+		},
+		"InfoList":	{
+			"maxSize":	30,
+			"time":	{
+				"@min":	1,
+				"@max":	32
+			},
+			"netUser":	{
+				"@min":	1,
+				"@max":	16
+			},
+			"remoteHostAddr":	{
+				"@min":	1,
+				"@max":	15
+			},
+			"cardNo":	{
+				"@min":	1,
+				"@max":	20
+			},
+			"cardType":	{
+				"@opt":	"1,4,5,6"
+			},
+			"cardReaderNo":	{
+				"@min":	1,
+				"@max":	2
+			},
+			"doorNo":	{
+				"@min":	1,
+				"@max":	1
+			},
+			"employeeNo":	{
+				"@min":	1,
+				"@max":	32
+			},
+			"serialNo":	{
+				"@min":	1,
+				"@max":	3000000000
+			},
+			"userType":	{
+				"@opt":	"normal,visitor,blackList,administrators"
+			},
+			"currentVerifyMode":	{
+				"@opt":	"cardAndPw,card,fp,fpAndPw,fpOrCard,fpAndCard,fpAndCardAndPw,fpOrPw,cardOrFpOrPw"
+			},
+			"pictureURL":	{
+				"@min":	1,
+				"@max":	256
+			},
+			"FaceRect":	{
+				"height":	{
+					"@min":	0,
+					"@max":	1
+				},
+				"width":	{
+					"@min":	0,
+					"@max":	1
+				},
+				"x":	{
+					"@min":	0,
+					"@max":	1
+				},
+				"y":	{
+					"@min":	0,
+					"@max":	1
+				}
+			},
+			"currentAuthenticationTimes":	{
+				"@min":	0,
+				"@max":	255
+			},
+			"allowAuthenticationTimes":	{
+				"@min":	0,
+				"@max":	255
+			}
+		}
+	}
+}

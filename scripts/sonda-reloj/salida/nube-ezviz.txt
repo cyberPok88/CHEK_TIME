@@ -1,0 +1,41 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:24:26 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 235
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="ZTZiZmJlZmEzN2NjNjRhNzA4ODg4NGIzNjZiN2ExNTI=", stale="false", opaque="", domain="::"
+Content-Type: application/xml
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 03:24:26 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 680
+Connection: close
+Content-Type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<EZVIZ version="2.0" xmlns="http://www.isapi.org/ver20/XMLSchema">
+<enabled>false</enabled>
+<registerStatus>false</registerStatus>
+<serverAddress>
+<addressingFormatType>hostname</addressingFormatType>
+<hostName>litedev.hik-connect.com</hostName>
+</serverAddress>
+<verificationCode></verificationCode>
+<bindStatus>unbind</bindStatus>
+<networkPriorityEnabled>true</networkPriorityEnabled>
+<NetworkPriorityList>
+<NetworkPriority>
+<networkType>1</networkType>
+<priority>1</priority>
+</NetworkPriority>
+<NetworkPriority>
+<networkType>3</networkType>
+<priority>2</priority>
+</NetworkPriority>
+</NetworkPriorityList>
+</EZVIZ>

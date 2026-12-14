@@ -1,0 +1,75 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:24:26 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 235
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="OGE1MzVhODEyNzNlMWNkZDc5Mzg0MjFhM2YyYWI0NWI=", stale="false", opaque="", domain="::"
+Content-Type: application/xml
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 03:24:26 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 1441
+Connection: close
+Content-Type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<NetworkInterfaceList version="2.0" xmlns="http://www.isapi.org/ver20/XMLSchema">
+<NetworkInterface>
+<id>1</id>
+<IPAddress>
+<ipVersion>v4</ipVersion>
+<addressingType>static</addressingType>
+<ipAddress>192.168.0.217</ipAddress>
+<subnetMask>255.255.255.0</subnetMask>
+<DefaultGateway>
+<ipAddress>192.168.0.1</ipAddress>
+</DefaultGateway>
+<PrimaryDNS>
+<ipAddress>8.8.8.8</ipAddress>
+</PrimaryDNS>
+<SecondaryDNS>
+<ipAddress>8.8.4.4</ipAddress>
+</SecondaryDNS>
+<DNSEnable>false</DNSEnable>
+</IPAddress>
+<Link>
+<MACAddress>88:de:39:6b:2f:8f</MACAddress>
+<autoNegotiation>true</autoNegotiation>
+<speed>100</speed>
+<duplex>full</duplex>
+<MTU>1500</MTU>
+</Link>
+<macAddress>88:de:39:6b:2f:8f</macAddress>
+</NetworkInterface>
+<NetworkInterface>
+<id>2</id>
+<IPAddress>
+<ipVersion>v4</ipVersion>
+<addressingType>dynamic</addressingType>
+<ipAddress>192.168.0.10</ipAddress>
+<subnetMask>255.255.255.0</subnetMask>
+<DefaultGateway>
+<ipAddress>192.168.0.1</ipAddress>
+</DefaultGateway>
+<PrimaryDNS>
+<ipAddress>192.168.8.1</ipAddress>
+</PrimaryDNS>
+<SecondaryDNS>
+<ipAddress>0.0.0.0</ipAddress>
+</SecondaryDNS>
+<DNSEnable>true</DNSEnable>
+</IPAddress>
+<Wireless>
+<enabled>false</enabled>
+<WirelessSecurity>
+<securityMode>disable</securityMode>
+</WirelessSecurity>
+</Wireless>
+<macAddress>50:31:23:49:30:cc</macAddress>
+</NetworkInterface>
+</NetworkInterfaceList>

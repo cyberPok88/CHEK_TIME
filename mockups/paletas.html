@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>ChekTime · propuestas de paleta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: #f2f3f5;
+    color: #14181d;
+    -webkit-font-smoothing: antialiased;
+    padding: 44px 40px 56px;
+  }
+  .head { max-width: 1520px; margin: 0 auto 34px; }
+  .kicker {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    font-weight: 700; color: #6b7683; margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: -.02em; font-weight: 800; }
+  h1 span { color: #8b95a1; font-weight: 600; }
+  .lede { margin: 0; max-width: 780px; font-size: 15px; line-height: 1.6; color: #4a5563; }
+  .meta { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    background: #fff; border: 1px solid #e2e5e9; color: #4a5563;
+  }
+
+  .grid { max-width: 1520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+  .card {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    border: 1px solid #e4e7eb;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 28px -18px rgba(16,24,40,.25);
+    display: flex; flex-direction: column;
+  }
+  .card.is-rec { border-color: #cfd6dd; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 18px 40px -20px rgba(16,24,40,.35); }
+
+  .c-head { padding: 22px 22px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .c-name { font-size: 20px; font-weight: 800; letter-spacing: -.01em; margin: 0 0 3px; }
+  .c-pers { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #8b95a1; }
+  .rec {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    padding: 5px 9px; border-radius: 6px; white-space: nowrap;
+    background: #eef7f0; color: #2f7a4d; border: 1px solid #cfe6d8;
+  }
+
+  .c-desc { padding: 0 22px 18px; font-size: 13px; line-height: 1.55; color: #4a5563; min-height: 62px; }
+
+  .swatches { padding: 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sw { border-radius: 10px; overflow: hidden; border: 1px solid rgba(16,24,40,.07); }
+  .sw .chip { height: 46px; }
+  .sw .lbl { padding: 6px 8px 7px; background: #fbfcfd; }
+  .sw .n { font-size: 10px; font-weight: 700; letter-spacing: .03em; color: #4a5563; text-transform: uppercase; }
+  .sw .v { font-size: 10.5px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #8b95a1; }
+
+  .section-t { padding: 20px 22px 8px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #98a1ad; }
+
+  .chips { padding: 0 22px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid transparent;
+  }
+
+  .demo {
+    margin: 20px 22px 22px; padding: 16px; border-radius: 14px;
+    background: #fafbfc; border: 1px solid #eceff2;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 11px 16px; border-radius: 10px; border: 0;
+    font-family: var(--font); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    color: #fff;
+  }
+  .field { margin-top: 10px; display: flex; gap: 8px; }
+  .input {
+    flex: 1; padding: 9px 12px; border-radius: 9px; border: 1px solid #dfe3e8;
+    background: #fff; font-family: var(--font); font-size: 13px; color: #14181d;
+  }
+  .kpi { margin-top: 12px; display: flex; align-items: baseline; gap: 8px; }
+  .kpi .num { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .kpi .cap { font-size: 11.5px; color: #8b95a1; font-weight: 600; }
+  .bar { height: 6px; border-radius: 999px; margin-top: 10px; overflow: hidden; background: #e9edf1; }
+  .bar i { display: block; height: 100%; border-radius: 999px; }
+
+  footer { max-width: 1520px; margin: 36px auto 0; font-size: 12.5px; color: #7b8695; line-height: 1.7; }
+  footer b { color: #4a5563; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="kicker">ChekTime · identidad visual</div>
+    <h1>Propuestas de paleta <span>— 3 direcciones</span></h1>
+    <p class="lede">Tono buscado: <b>sobrio corporativo, moderno e intuitivo</b>. Cada paleta se juzga en contexto real de producto: botón de marcaje, campo de PIN, indicadores y los cuatro estados de un registro (a tiempo, retardo, hora extra, falta).</p>
+    <div class="meta">
+      <span class="pill">es-MX</span>
+      <span class="pill">MXN</span>
+      <span class="pill">Plus Jakarta Sans</span>
+      <span class="pill">radio 0.5rem</span>
+      <span class="pill">7 dic 2026</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <b>Cómo leer esto:</b> el color primario es el de la acción (marcar, guardar, aprobar). El ámbar nunca es decorativo: siempre significa “esto cuesta dinero o requiere atención” (horas extra, retardo). El verde solo aparece cuando algo está en regla. Los neutros cargan el 90% de la interfaz.<br>
+    Ninguna paleta se elige por gusto: se elige por contraste verificado y por cómo se comporta en una tablet de kiosco bajo luz de nave industrial.
+  </footer>
+
+<script>
+  const toHex = ([h, s, l]) => {
+    s /= 100; l /= 100;
+    const k = n => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    const c = x => Math.round(255 * x).toString(16).padStart(2, '0');
+    return '#' + c(f(0)) + c(f(8)) + c(f(4));
+  };
+  const hsl = ([h, s, l]) => `hsl(${h} ${s}% ${l}%)`;
+
+  const paletas = [
+    {
+      nombre: 'Petróleo',
+      persona: 'Precisión · oficio',
+      rec: true,
+      desc: 'Verde petróleo profundo con ámbar de señal. Evoca control de proceso y turnos; no se parece a las plantillas de SaaS genéricas. Funciona muy bien en kiosco porque el primario saturado se lee de lejos.',
+      c: {
+        'Primario':      [178, 64, 26],
+        'Primario suave':[178, 42, 94],
+        'Acento':        [38, 94, 52],
+        'Éxito':         [152, 58, 34],
+        'Peligro':       [0, 72, 47],
+        'Tinta':         [200, 30, 12],
+        'Neutro texto':  [200, 12, 42],
+        'Superficie':    [180, 20, 98],
+        'Borde':         [180, 16, 88],
+      },
+      estados: { 'A tiempo': [152, 58, 34], 'Retardo': [38, 94, 52], 'Hora extra': [24, 90, 52], 'Falta': [0, 72, 47] },
+    },
+    {
+      nombre: 'Índigo',
+      persona: 'Confianza · software',
+      rec: false,
+      desc: 'Índigo profundo con acento esmeralda. La dirección más “corporativo moderno” de las tres: transmite tecnología y formalidad a la vez. Es la apuesta segura para vender a dirección y a despachos contables.',
+      c: {
+        'Primario':      [245, 58, 47],
+        'Primario suave':[245, 46, 95],
+        'Acento':        [168, 72, 38],
+        'Éxito':         [160, 60, 36],
+        'Peligro':       [352, 72, 48],
+        'Tinta':         [240, 28, 14],
+        'Neutro texto':  [240, 10, 45],
+        'Superficie':    [240, 25, 99],
+        'Borde':         [240, 16, 89],
+      },
+      estados: { 'A tiempo': [160, 60, 36], 'Retardo': [36, 92, 50], 'Hora extra': [262, 60, 55], 'Falta': [352, 72, 48] },
+    },
+    {
+      nombre: 'Grafito',
+      persona: 'Datos · operación',
+      rec: false,
+      desc: 'Cian profundo con lima de señal sobre neutros grafito. La más moderna y “dashboard”. Excelente para monitoreo en vivo de planta, pero es la que más se aleja del tono legal y la que peor envejece en un PDF impreso.',
+      c: {
+        'Primario':      [199, 89, 42],
+        'Primario suave':[199, 80, 94],
+        'Acento':        [82, 84, 45],
+        'Éxito':         [152, 55, 38],
+        'Peligro':       [0, 70, 50],
+        'Tinta':         [220, 20, 12],
+        'Neutro texto':  [220, 10, 44],
+        'Superficie':    [220, 16, 97],
+        'Borde':         [220, 14, 88],
+      },
+      estados: { 'A tiempo': [152, 55, 38], 'Retardo': [36, 92, 52], 'Hora extra': [82, 84, 40], 'Falta': [0, 70, 50] },
+    },
+  ];
+
+  const grid = document.getElementById('grid');
+
+  for (const p of paletas) {
+    const card = document.createElement('div');
+    card.className = 'card' + (p.rec ? ' is-rec' : '');
+
+    const sws = Object.entries(p.c).map(([n, v]) => `
+      <div class="sw">
+        <div class="chip" style="background:${hsl(v)}"></div>
+        <div class="lbl"><div class="n">${n}</div><div class="v">${toHex(v)}</div></div>
+      </div>`).join('');
+
+    const tags = Object.entries(p.estados).map(([n, v]) => `
+      <span class="tag" style="background:${hsl([v[0], v[1], 94])};color:${hsl([v[0], Math.min(v[1] + 6, 100), 28])};border-color:${hsl([v[0], v[1], 86])}">${n}</span>`).join('');
+
+    const prim = p.c['Primario'];
+    const acen = p.c['Acento'];
+
+    card.innerHTML = `
+      <div class="c-head">
+        <div>
+          <h2 class="c-name">${p.nombre}</h2>
+          <div class="c-pers">${p.persona}</div>
+        </div>
+        ${p.rec ? '<span class="rec">Recomendada</span>' : ''}
+      </div>
+      <div class="c-desc">${p.desc}</div>
+      <div class="swatches">${sws}</div>
+
+      <div class="section-t">Estados de marcaje</div>
+      <div class="chips">${tags}</div>
+
+      <div class="demo">
+        <button class="btn" style="background:linear-gradient(180deg, ${hsl([prim[0], prim[1], prim[2] + 5])}, ${hsl(prim)});box-shadow:0 6px 16px -8px ${hsl([prim[0], prim[1], prim[2], ]).replace('hsl','hsla').replace(')', ' / .9)')}">
+          Registrar entrada
+        </button>
+        <div class="field">
+          <input class="input" placeholder="PIN de 4 dígitos" value="••••">
+        </div>
+        <div class="kpi">
+          <span class="num" style="color:${hsl(prim)}">14</span>
+          <span class="cap">en turno ahora</span>
+        </div>
+        <div class="bar"><i style="width:72%;background:linear-gradient(90deg,${hsl(prim)},${hsl(acen)})"></i></div>
+      </div>`;
+
+    grid.appendChild(card);
+  }
+</script>
+</body>
+</html>

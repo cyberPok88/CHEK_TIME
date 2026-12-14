@@ -1,0 +1,26 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:23:48 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 235
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="ZmU0MTk0MDRkNmQ1MGNlNWFiMjMxZDYzYjdmNGU1OTg=", stale="false", opaque="", domain="::"
+Content-Type: application/xml
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 03:23:48 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 257
+Connection: close
+Content-Type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Time version="2.0" xmlns="http://www.isapi.org/ver20/XMLSchema">
+<timeMode>manual</timeMode>
+<localTime>2026-12-13T03:23:48+08:00</localTime>
+<timeZone>CST-8:00:00</timeZone>
+<IANA>Asia/Shanghai</IANA>
+</Time>

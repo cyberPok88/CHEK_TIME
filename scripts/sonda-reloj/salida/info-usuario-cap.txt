@@ -1,0 +1,162 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:24:00 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 235
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="ZGQ3OTMwMmE3NzBiNGVhNGM0NzdmYTljNzFiMjgxM2M=", stale="false", opaque="", domain="::"
+Content-Type: application/xml
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 03:24:00 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 2271
+Connection: close
+Content-Type: application/json
+
+{
+	"UserInfo":	{
+		"supportFunction":	{
+			"@opt":	"post,delete,put,get,setUp,batchPut"
+		},
+		"UserInfoSearchCond":	{
+			"maxResults":	{
+				"@min":	1,
+				"@max":	30
+			},
+			"EmployeeNoList":	{
+				"maxSize":	30,
+				"employeeNo":	{
+					"@min":	1,
+					"@max":	32
+				}
+			},
+			"fuzzySearch":	{
+				"@min":	0,
+				"@max":	32
+			},
+			"isSupportNumOfFP":	true,
+			"isSupportNumOfCard":	true,
+			"hasCard":	{
+				"@opt":	[true, false]
+			},
+			"hasFingerprint":	{
+				"@opt":	[true, false]
+			}
+		},
+		"UserInfoDelCond":	{
+			"EmployeeNoList":	{
+				"maxSize":	30,
+				"employeeNo":	{
+					"@min":	1,
+					"@max":	32
+				}
+			},
+			"loginPassword":	{
+				"@min":	8,
+				"@max":	16
+			}
+		},
+		"UserInfoBatchPutCond":	{
+			"maxUserNum":	16
+		},
+		"employeeNo":	{
+			"@min":	1,
+			"@max":	32
+		},
+		"name":	{
+			"@min":	0,
+			"@max":	32
+		},
+		"userType":	{
+			"@opt":	"normal,visitor,blackList"
+		},
+		"onlyVerify":	{
+			"@opt":	[true, false]
+		},
+		"Valid":	{
+			"enable":	"true,false",
+			"beginTime":	{
+				"@min":	1,
+				"@max":	32
+			},
+			"endTime":	{
+				"@min":	1,
+				"@max":	32
+			},
+			"timeRangeBegin":	"2000-01-01T00:00:00",
+			"timeRangeEnd":	"2037-12-31T23:59:59",
+			"timeType":	{
+				"@opt":	"local"
+			}
+		},
+		"maxBelongGroup":	4,
+		"belongGroup":	{
+			"@min":	1,
+			"@max":	32
+		},
+		"doorRight":	{
+			"@min":	1,
+			"@max":	1
+		},
+		"RightPlan":	{
+			"maxSize":	1,
+			"doorNo":	{
+				"@min":	1,
+				"@max":	1
+			},
+			"maxPlanTemplate":	4,
+			"planTemplateNo":	{
+				"@min":	1,
+				"@max":	255
+			}
+		},
+		"maxOpenDoorTime":	{
+			"@min":	0,
+			"@max":	255
+		},
+		"openDoorTime":	{
+			"@min":	0,
+			"@max":	255
+		},
+		"localUIRight":	"true,false",
+		"linkageUserID":	{
+			"@opt":	[1]
+		},
+		"userVerifyMode":	{
+			"@opt":	"cardAndPw,card,fp,fpAndPw,fpOrCard,fpAndCard,fpAndCardAndPw,fpOrPw,cardOrFpOrPw"
+		},
+		"purePwdVerifyEnable":	true,
+		"gender":	{
+			"@opt":	"male,female,unknown"
+		},
+		"dynamicCode":	{
+			"@min":	4,
+			"@max":	8
+		},
+		"closeDelayEnabled":	"true,false",
+		"password":	{
+			"@min":	4,
+			"@max":	8
+		},
+		"localPassword":	{
+			"@min":	4,
+			"@max":	8
+		},
+		"maxRecordNum":	5000,
+		"PersonInfoExtends":	{
+			"maxSize":	1,
+			"value":	{
+				"@min":	0,
+				"@max":	64
+			}
+		},
+		"picID":	{
+			"@min":	1,
+			"@max":	32
+		}
+	}
+}

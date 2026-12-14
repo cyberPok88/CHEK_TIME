@@ -1,0 +1,92 @@
+HTTP/1.1 401 Unauthorized
+Date: Sun, 13 Dec 2026 03:24:00 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 195
+Connection: close
+WWW-Authenticate: Digest qop="auth", realm="DS-15aef82e", nonce="NmYyY2EwYTM3MWViZDk2YWE0YTZhNzFjNGM3YmViNzg=", stale="false", opaque="", domain="::"
+Content-Type: application/json
+
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 03:24:00 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Content-Length: 1550
+Connection: close
+Content-Type: application/json
+
+{
+	"UserInfoSearch":	{
+		"searchID":	"sonda-usuarios",
+		"responseStatusStrg":	"OK",
+		"numOfMatches":	2,
+		"totalMatches":	2,
+		"UserInfo":	[{
+				"employeeNo":	"1",
+				"name":	"ulises",
+				"userType":	"normal",
+				"onlyVerify":	false,
+				"closeDelayEnabled":	false,
+				"Valid":	{
+					"enable":	false,
+					"beginTime":	"2000-01-01T00:00:00",
+					"endTime":	"2037-12-31T23:59:59",
+					"timeType":	"local"
+				},
+				"belongGroup":	"",
+				"password":	"",
+				"doorRight":	"1",
+				"RightPlan":	[{
+						"doorNo":	1,
+						"planTemplateNo":	"1"
+					}],
+				"maxOpenDoorTime":	0,
+				"openDoorTime":	0,
+				"roomNumber":	0,
+				"floorNumber":	0,
+				"localUIRight":	true,
+				"linkageUserID":	0,
+				"gender":	"unknown",
+				"numOfCard":	0,
+				"numOfFP":	1,
+				"PersonInfoExtends":	[{
+						"value":	""
+					}],
+				"picID":	""
+			}, {
+				"employeeNo":	"junior",
+				"name":	"",
+				"userType":	"normal",
+				"onlyVerify":	false,
+				"closeDelayEnabled":	false,
+				"Valid":	{
+					"enable":	false,
+					"beginTime":	"2000-01-01T00:00:00",
+					"endTime":	"2037-12-31T23:59:59",
+					"timeType":	"local"
+				},
+				"belongGroup":	"",
+				"password":	"",
+				"doorRight":	"1",
+				"RightPlan":	[{
+						"doorNo":	1,
+						"planTemplateNo":	"1"
+					}],
+				"maxOpenDoorTime":	0,
+				"openDoorTime":	0,
+				"roomNumber":	0,
+				"floorNumber":	0,
+				"localUIRight":	false,
+				"linkageUserID":	0,
+				"gender":	"unknown",
+				"numOfCard":	0,
+				"numOfFP":	1,
+				"PersonInfoExtends":	[{
+						"value":	""
+					}],
+				"picID":	""
+			}]
+	}
+}

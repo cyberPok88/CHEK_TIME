@@ -1,0 +1,11 @@
+{
+  "name": "chacador-motor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototipo del motor de cálculo de jornada (cero dependencias, TS nativo de Node 24)",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.ts"
+  }
+}

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>ChekTime · mockup de aplicación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--canvas); color: hsl(var(--fg));
+    -webkit-font-smoothing: antialiased; padding: 26px;
+    transition: background .2s ease;
+  }
+
+  /* ══ TOKENS · PETRÓLEO ══════════════════════════════════════════════ */
+  body[data-p="petroleo"] {
+    --canvas: #eef0f3;
+    --bg: 180 20% 98%; --card: 0 0% 100%; --fg: 200 30% 12%;
+    --primary: 178 64% 26%; --primary-fg: 0 0% 100%; --primary-soft: 178 42% 94%;
+    --accent: 38 94% 52%; --accent-fg: 30 70% 14%;
+    --warning: 38 94% 52%;
+    --success: 152 58% 34%; --danger: 0 72% 47%;
+    --muted: 200 12% 42%; --border: 180 16% 89%; --sidebar: 200 33% 11%;
+  }
+  body[data-p="petroleo"][data-mode="dark"] {
+    --canvas: #0d1315;
+    --bg: 195 26% 8%; --card: 197 24% 11%; --fg: 180 16% 93%;
+    --primary: 178 56% 38%; --primary-fg: 190 60% 6%; --primary-soft: 178 30% 18%;
+    --accent: 38 92% 58%; --accent-fg: 30 70% 10%;
+    --warning: 38 92% 58%;
+    --success: 152 46% 50%; --danger: 0 68% 60%;
+    --muted: 190 12% 62%; --border: 195 18% 20%; --sidebar: 197 30% 6%;
+  }
+
+  /* ══ TOKENS · ÍNDIGO ════════════════════════════════════════════════ */
+  body[data-p="indigo"] {
+    --canvas: #eef0f4;
+    --bg: 240 25% 99%; --card: 0 0% 100%; --fg: 240 28% 14%;
+    --primary: 245 58% 47%; --primary-fg: 0 0% 100%; --primary-soft: 245 46% 95%;
+    --accent: 168 72% 34%; --accent-fg: 0 0% 100%;
+    --warning: 36 92% 48%;
+    --success: 160 60% 34%; --danger: 352 72% 48%;
+    --muted: 240 10% 45%; --border: 240 16% 90%; --sidebar: 245 30% 13%;
+  }
+  body[data-p="indigo"][data-mode="dark"] {
+    --canvas: #0d0d16;
+    --bg: 245 24% 9%; --card: 245 20% 12%; --fg: 245 16% 93%;
+    --primary: 245 74% 68%; --primary-fg: 245 60% 8%; --primary-soft: 245 30% 22%;
+    --accent: 168 62% 50%; --accent-fg: 170 60% 6%;
+    --warning: 36 90% 58%;
+    --success: 160 50% 50%; --danger: 352 74% 62%;
+    --muted: 245 10% 66%; --border: 245 16% 21%; --sidebar: 245 26% 7%;
+  }
+
+  /* ── CONTROLES ─────────────────────────────────────────────────────── */
+  .controls {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 18px;
+    font-size: 12px; color: #5b6674; font-weight: 600;
+  }
+  body[data-mode="dark"] .controls { color: #8b95a1; }
+  .controls .sep { width: 1px; height: 18px; background: currentColor; opacity: .25; margin: 0 6px; }
+  .controls button {
+    font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    padding: 7px 13px; border-radius: 8px; border: 1px solid #dbdfe5;
+    background: #fff; color: #4a5563;
+  }
+  body[data-mode="dark"] .controls button { background: #171c22; border-color: #29313a; color: #98a3b0; }
+  .controls button.on { background: #14181d; color: #fff; border-color: #14181d; }
+  body[data-mode="dark"] .controls button.on { background: #e8edf2; color: #10151a; border-color: #e8edf2; }
+
+  /* ── SHELL ─────────────────────────────────────────────────────────── */
+  .app {
+    display: grid; grid-template-columns: 236px 1fr;
+    background: hsl(var(--bg)); border-radius: 16px; overflow: hidden;
+    border: 1px solid hsl(var(--border)); min-height: 880px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 30px 60px -40px rgba(16,24,40,.45);
+  }
+
+  .sidebar { background: hsl(var(--sidebar)); color: hsl(var(--fg)); padding: 20px 14px; display: flex; flex-direction: column; border-right: 1px solid hsl(var(--border)); }
+  body[data-mode="light"] .sidebar { color: #fff; border-right: 0; }
+  .logo { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
+  .logo .mark {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: hsl(var(--primary));
+    font-weight: 800; font-size: 14px; color: hsl(var(--primary-fg)); flex: none;
+  }
+  .logo b { font-size: 15.5px; letter-spacing: -.01em; }
+  .logo span { display: block; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .5; font-weight: 700; margin-top: 1px; }
+
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav a {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; color: currentColor; opacity: .62; text-decoration: none;
+  }
+  .nav a .ic { width: 15px; height: 15px; border-radius: 4px; background: currentColor; opacity: .5; flex: none; }
+  .nav a.on { background: hsl(var(--fg) / .10); opacity: 1; }
+  body[data-mode="light"] .nav a.on { background: rgba(255,255,255,.10); }
+  .nav a.on .ic { opacity: 1; background: hsl(var(--accent)); }
+  .nav .group { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .38; font-weight: 800; padding: 16px 10px 6px; }
+
+  .side-foot { margin-top: auto; padding: 14px 10px 2px; border-top: 1px solid hsl(var(--fg) / .12); }
+  .side-foot .who { display: flex; align-items: center; gap: 9px; }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%; flex: none;
+    background: linear-gradient(150deg, hsl(var(--accent)), hsl(var(--primary)));
+    display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #08100f;
+  }
+  .side-foot .nm { font-size: 12px; font-weight: 700; }
+  .side-foot .rl { font-size: 10.5px; opacity: .55; }
+
+  /* ── MAIN ──────────────────────────────────────────────────────────── */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 24px; background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border));
+  }
+  .crumbs { font-size: 12.5px; color: hsl(var(--muted)); font-weight: 600; }
+  .crumbs b { color: hsl(var(--fg)); }
+  .crumbs .sep { opacity: .4; margin: 0 7px; }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid hsl(var(--border));
+    background: hsl(var(--card)); display: grid; place-items: center; font-size: 13px; color: hsl(var(--muted));
+  }
+
+  .content { padding: 22px 24px 26px; flex: 1; }
+
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  .page-head h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; font-weight: 800; }
+  .page-head p { margin: 3px 0 0; font-size: 12.5px; color: hsl(var(--muted)); font-weight: 500; }
+
+  .btn {
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    padding: 9px 15px; border-radius: 9px; border: 1px solid transparent; display: inline-flex;
+    align-items: center; gap: 7px;
+  }
+  .btn-primary { color: hsl(var(--primary-fg)); background: hsl(var(--primary)); box-shadow: 0 6px 14px -8px hsl(var(--primary)); }
+  .btn-ghost { background: hsl(var(--card)); border-color: hsl(var(--border)); color: hsl(var(--fg)); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi {
+    background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 12px;
+    padding: 14px 15px;
+  }
+  .kpi .t { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: hsl(var(--muted)); }
+  .kpi .v { font-size: 26px; font-weight: 800; letter-spacing: -.03em; margin-top: 6px; line-height: 1; }
+  .kpi .d { font-size: 11px; font-weight: 600; margin-top: 7px; color: hsl(var(--muted)); }
+  .kpi .d.up { color: hsl(var(--success)); }
+  .kpi .d.warn { color: hsl(var(--warning)); }
+
+  .cols { display: grid; grid-template-columns: 1fr 292px; gap: 14px; align-items: start; }
+
+  .panel {
+    background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 12px; overflow: hidden;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 16px; border-bottom: 1px solid hsl(var(--border));
+  }
+  .panel-head h3 { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+  .panel-head .sub { font-size: 11px; color: hsl(var(--muted)); font-weight: 600; margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: hsl(var(--muted)); font-weight: 800; padding: 10px 16px; border-bottom: 1px solid hsl(var(--border));
+  }
+  td { padding: 11px 16px; font-size: 12.5px; border-bottom: 1px solid hsl(var(--border)); }
+  tr:last-child td { border-bottom: 0; }
+  td .emp { font-weight: 700; }
+  td .role { font-size: 10.5px; color: hsl(var(--muted)); font-weight: 600; margin-top: 1px; }
+  td .h { font-variant-numeric: tabular-nums; font-weight: 600; }
+  td .dash { color: hsl(var(--muted)); opacity: .55; }
+  .turno { font-size: 10.5px; font-weight: 700; color: hsl(var(--muted)); font-variant-numeric: tabular-nums; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800;
+    padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .b-ok { background: hsl(var(--success) / .14); color: hsl(var(--success)); }
+  .b-warn { background: hsl(var(--warning) / .18); color: hsl(var(--warning)); }
+  .b-bad { background: hsl(var(--danger) / .14); color: hsl(var(--danger)); }
+  .b-info { background: hsl(var(--primary) / .14); color: hsl(var(--primary)); }
+
+  .mark-card { padding: 16px; }
+  .clock { font-size: 30px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .clock span { font-size: 13px; font-weight: 700; color: hsl(var(--muted)); letter-spacing: 0; margin-left: 4px; }
+  .mark-card .lbl { font-size: 11px; font-weight: 700; color: hsl(var(--muted)); margin-top: 2px; }
+  .mark-btn {
+    margin-top: 14px; width: 100%; padding: 15px; border: 0; border-radius: 11px; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -.01em;
+    color: hsl(var(--primary-fg)); background: hsl(var(--primary));
+    box-shadow: 0 10px 22px -12px hsl(var(--primary));
+  }
+  .pin { margin-top: 10px; display: flex; gap: 7px; }
+  .pin input {
+    flex: 1; padding: 10px 12px; border-radius: 9px; border: 1px solid hsl(var(--border));
+    font-family: inherit; font-size: 15px; letter-spacing: .35em; font-weight: 700;
+    background: hsl(var(--bg)); color: hsl(var(--fg)); text-align: center;
+  }
+  .hint { margin-top: 9px; font-size: 10.5px; color: hsl(var(--muted)); font-weight: 600; line-height: 1.5; }
+
+  .turnos { padding: 6px 16px 14px; }
+  .turno-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed hsl(var(--border)); }
+  .turno-row:last-child { border-bottom: 0; }
+  .turno-row .hh { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; width: 52px; }
+  .turno-row .nm { font-size: 11.5px; font-weight: 700; flex: 1; }
+  .turno-row .ct { font-size: 10.5px; font-weight: 700; color: hsl(var(--muted)); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+</style>
+</head>
+<body data-p="petroleo" data-mode="light">
+
+  <div class="controls">
+    <span>Paleta:</span>
+    <button data-p="petroleo" class="on">Petróleo</button>
+    <button data-p="indigo">Índigo</button>
+    <span class="sep"></span>
+    <span>Modo:</span>
+    <button data-mode="light" class="on">Claro</button>
+    <button data-mode="dark">Oscuro</button>
+    <span style="margin-left:12px;font-weight:500;opacity:.65">ChekTime · mockup · datos ficticios</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="mark">✓</div>
+        <div><b>ChekTime</b><span>Control de jornada</span></div>
+      </div>
+      <nav class="nav">
+        <a class="on"><i class="ic"></i> Marcajes</a>
+        <a><i class="ic"></i> Empleados</a>
+        <a><i class="ic"></i> Turnos</a>
+        <a><i class="ic"></i> Incidencias</a>
+        <div class="group">Cierre</div>
+        <a><i class="ic"></i> Cortes</a>
+        <a><i class="ic"></i> Cumplimiento</a>
+        <a><i class="ic"></i> Reportes</a>
+      </nav>
+      <div class="side-foot">
+        <div class="who">
+          <div class="avatar">AR</div>
+          <div><div class="nm">Ana Ríos</div><div class="rl">RH · Planta Norte</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="crumbs">Laboratorios Delta <span class="sep">/</span> <b>Planta Norte</b></div>
+        <div class="top-right">
+          <div class="icon-btn">⌕</div>
+          <div class="icon-btn">◔</div>
+          <div class="btn btn-ghost">Exportar</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Marcajes de hoy</h1>
+            <p>Lunes 4 de enero de 2027 · turnos escalonados de 05:00 a 09:00</p>
+          </div>
+          <div class="btn btn-primary">+ Registrar marcaje manual</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="t">En turno ahora</div><div class="v">14</div><div class="d up">de 20 en plantilla</div></div>
+          <div class="kpi"><div class="t">Retardos hoy</div><div class="v">2</div><div class="d warn">1 excede tolerancia</div></div>
+          <div class="kpi"><div class="t">Horas extra · semana</div><div class="v">37<span style="font-size:15px">h</span></div><div class="d">5 h en rango triple</div></div>
+          <div class="kpi"><div class="t">Cumplimiento</div><div class="v">98%</div><div class="d up">acuerdos firmados</div></div>
+        </div>
+
+        <div class="cols">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Últimos marcajes</h3>
+                <div class="sub">Cuatro puntos: entrada · salida a comer · regreso · salida</div>
+              </div>
+              <span class="badge b-info">En vivo</span>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Empleado</th><th>Turno</th><th>Entrada</th><th>Comida</th><th>Regreso</th><th>Salida</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="emp">A. Ramírez</div><div class="role">Analista QC</div></td>
+                  <td><span class="turno">05:00–14:00</span></td>
+                  <td class="h">04:58</td><td class="h">09:00–09:32</td><td class="h">09:34</td><td class="dash">—</td>
+                  <td><span class="badge b-ok">A tiempo</span></td>
+                </tr>
+                <tr>
+                  <td><div class="emp">M. Cortés</div><div class="role">Técnico de planta</div></td>
+                  <td><span class="turno">06:00–15:00</span></td>
+                  <td class="h">06:11</td><td class="h">10:05–10:38</td><td class="h">10:41</td><td class="dash">—</td>
+                  <td><span class="badge b-warn">Retardo</span></td>
+                </tr>
+                <tr>
+                  <td><div class="emp">J. Ibarra</div><div class="role">Almacén</div></td>
+                  <td><span class="turno">07:00–16:00</span></td>
+                  <td class="h">06:52</td><td class="h">11:00–11:30</td><td class="h">11:31</td><td class="dash">—</td>
+                  <td><span class="badge b-ok">A tiempo</span></td>
+                </tr>
+                <tr>
+                  <td><div class="emp">L. Fuentes</div><div class="role">Administración</div></td>
+                  <td><span class="turno">09:00–18:00</span></td>
+                  <td class="h">09:02</td><td class="h">14:00–15:00</td><td class="dash">—</td><td class="dash">—</td>
+                  <td><span class="badge b-ok">A tiempo</span></td>
+                </tr>
+                <tr>
+                  <td><div class="emp">R. Ortega</div><div class="role">Analista QC</div></td>
+                  <td><span class="turno">05:00–14:00</span></td>
+                  <td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td>
+                  <td><span class="badge b-bad">Falta</span></td>
+                </tr>
+                <tr>
+                  <td><div class="emp">S. Vidal</div><div class="role">Vigilancia</div></td>
+                  <td><span class="turno">22:00–06:00</span></td>
+                  <td class="h">21:55</td><td class="dash">—</td><td class="dash">—</td><td class="h">06:05</td>
+                  <td><span class="badge b-info">+ 2 h extra</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="panel">
+              <div class="mark-card">
+                <div class="clock">07:42<span>a.m.</span></div>
+                <div class="lbl">Kiosco · Planta Norte</div>
+                <button class="mark-btn">Registrar entrada</button>
+                <div class="pin"><input value="••••" readonly></div>
+                <div class="hint">Identifícate con tu PIN. Si olvidaste marcar, solicita corrección a tu supervisor.</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h3>Turnos de hoy</h3><div class="sub">Asignados por el responsable</div></div></div>
+              <div class="turnos">
+                <div class="turno-row"><span class="dot" style="background:hsl(var(--success))"></span><span class="hh">05:00</span><span class="nm">Analista QC</span><span class="ct">3 pers.</span></div>
+                <div class="turno-row"><span class="dot" style="background:hsl(var(--success))"></span><span class="hh">06:00</span><span class="nm">Técnico de planta</span><span class="ct">4 pers.</span></div>
+                <div class="turno-row"><span class="dot" style="background:hsl(var(--warning))"></span><span class="hh">07:00</span><span class="nm">Almacén</span><span class="ct">2 pers.</span></div>
+                <div class="turno-row"><span class="dot" style="background:hsl(var(--success))"></span><span class="hh">09:00</span><span class="nm">Administración</span><span class="ct">5 pers.</span></div>
+                <div class="turno-row"><span class="dot" style="background:hsl(var(--primary))"></span><span class="hh">22:00</span><span class="nm">Vigilancia</span><span class="ct">2 pers.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.get('p')) document.body.dataset.p = params.get('p');
+  if (params.get('mode')) document.body.dataset.mode = params.get('mode');
+
+  const sync = () => {
+    document.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === document.body.dataset.p));
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === document.body.dataset.mode));
+  };
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { document.body.dataset.p = b.dataset.p; sync(); }));
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { document.body.dataset.mode = b.dataset.mode; sync(); }));
+  sync();
+</script>
+</body>
+</html>

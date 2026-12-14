@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     LAS 4 COMBINACIONES — 2 paletas x 2 modos
+     ═══════════════════════════════════════════════════════════════════════
+     data-paleta : "indigo" | (ausente = Petroleo)   <- QUE direccion visual
+     .dark       : presente / ausente                <- COMO se lee
+
+     Son DOS EJES ORTOGONALES. La misma paleta se lee en claro y en oscuro.
+
+     Los valores guardan SOLO los tres componentes (sin el wrapper oklch()):
+     es lo que habilita bg-primary/50 desde Tailwind.
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* ─── 1/4 · PETROLEO — CLARO (default: sin atributo ni clase) ─────────── */
+  :root {
+    --bg: 0.972 0.006 190;
+    --surface: 0.996 0.003 190;
+    --surface-2: 0.945 0.010 190;
+    --surface-raised: 0.945 0.010 190;
+    --surface-overlay: 0.915 0.013 190;
+    --hover-bg: 0.930 0.011 190;
+
+    /* El cromo de la cabecera de tabla queda OPACO: es sticky y un encabezado
+       translucido deja ver las filas al hacer scroll. */
+    --th-bg: 0.944 0.008 190;
+
+    --fg: 0.215 0.020 205;
+    --muted-fg: 0.455 0.017 205;
+    --border: 0.880 0.016 190;
+
+    --primary: 0.470 0.082 192;
+    --primary-fg: 0.990 0.004 190;
+    --primary-bg: 0.930 0.030 192;
+
+    --secondary: 0.500 0.060 240;
+    --secondary-fg: 0.990 0.004 240;
+    --secondary-bg: 0.930 0.025 240;
+
+    --success: 0.500 0.115 152;
+    --success-bg: 0.930 0.040 155;
+    --warning: 0.560 0.125 68;
+    --warning-bg: 0.936 0.045 75;
+    --destructive: 0.505 0.180 27;
+    --destructive-bg: 0.934 0.050 30;
+    --destructive-fg: 0.985 0.008 90;
+    --info: 0.480 0.110 245;
+    --info-bg: 0.928 0.030 235;
+
+    --chart-1: 0.500 0.090 160;
+    --chart-2: 0.560 0.110 70;
+    --chart-3: 0.480 0.085 240;
+    --chart-4: 0.500 0.100 330;
+
+    --acc-marcajes: 0.500 0.090 160;
+    --acc-tiempo: 0.520 0.110 70;
+    --acc-corte: 0.500 0.095 220;
+    --acc-cumplimiento: 0.490 0.100 300;
+
+    /* El radio es decision de la APP: se declara UNA vez y se hereda. */
+    --radius: 8px;
+    --shadow: 0 1px 2px rgb(20 40 45 / 0.08), 0 10px 30px rgb(20 40 45 / 0.10);
+  }
+
+  /* ─── 2/4 · PETROLEO — OSCURO ────────────────────────────────────────── */
+  .dark {
+    --bg: 0.175 0.012 200;
+    --surface: 0.215 0.014 200;
+    --surface-2: 0.258 0.016 200;
+    --surface-raised: 0.258 0.016 200;
+    --surface-overlay: 0.298 0.018 200;
+    --hover-bg: 0.255 0.016 200;
+    --th-bg: 0.255 0.016 200;
+
+    --fg: 0.955 0.008 190;
+    --muted-fg: 0.660 0.014 195;
+    --border: 0.330 0.016 200;
+
+    --primary: 0.740 0.095 188;
+    --primary-fg: 0.170 0.020 195;
+    --primary-bg: 0.310 0.045 190;
+
+    --secondary: 0.700 0.070 240;
+    --secondary-fg: 0.170 0.020 240;
+    --secondary-bg: 0.290 0.035 240;
+
+    --success: 0.770 0.135 152;
+    --success-bg: 0.260 0.050 155;
+    --warning: 0.825 0.140 72;
+    --warning-bg: 0.265 0.050 60;
+    --destructive: 0.715 0.180 25;
+    --destructive-bg: 0.265 0.050 32;
+    --destructive-fg: 0.170 0.020 90;
+    --info: 0.760 0.110 240;
+    --info-bg: 0.260 0.030 210;
+
+    --chart-1: 0.720 0.130 160;
+    --chart-2: 0.760 0.130 75;
+    --chart-3: 0.720 0.120 240;
+    --chart-4: 0.720 0.130 330;
+
+    --acc-marcajes: 0.720 0.130 160;
+    --acc-tiempo: 0.760 0.130 75;
+    --acc-corte: 0.720 0.120 220;
+    --acc-cumplimiento: 0.720 0.130 310;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 10px 28px rgb(0 0 0 / 0.35);
+  }
+
+  /* ─── 3/4 · INDIGO — CLARO ───────────────────────────────────────────── */
+  [data-paleta="indigo"] {
+    --bg: 0.975 0.008 285;
+    --surface: 0.996 0.004 285;
+    --surface-2: 0.948 0.014 285;
+    --surface-raised: 0.948 0.014 285;
+    --surface-overlay: 0.918 0.018 285;
+    --hover-bg: 0.932 0.015 285;
+    --th-bg: 0.946 0.012 285;
+
+    --fg: 0.235 0.030 285;
+    --muted-fg: 0.460 0.026 285;
+    --border: 0.882 0.020 285;
+
+    --primary: 0.465 0.165 285;
+    --primary-fg: 0.990 0.005 285;
+    --primary-bg: 0.932 0.040 285;
+
+    --secondary: 0.480 0.110 190;
+    --secondary-fg: 0.990 0.004 190;
+    --secondary-bg: 0.930 0.030 190;
+
+    --success: 0.500 0.115 152;
+    --success-bg: 0.930 0.040 155;
+    --warning: 0.560 0.125 68;
+    --warning-bg: 0.936 0.045 75;
+    --destructive: 0.505 0.180 27;
+    --destructive-bg: 0.934 0.050 30;
+    --destructive-fg: 0.985 0.008 90;
+    --info: 0.480 0.110 245;
+    --info-bg: 0.928 0.030 235;
+
+    --chart-1: 0.465 0.165 285;
+    --chart-2: 0.500 0.120 330;
+    --chart-3: 0.480 0.110 240;
+    --chart-4: 0.500 0.115 155;
+
+    --acc-marcajes: 0.500 0.090 160;
+    --acc-tiempo: 0.520 0.110 70;
+    --acc-corte: 0.500 0.095 220;
+    --acc-cumplimiento: 0.490 0.100 300;
+
+    --shadow: 0 1px 2px rgb(30 25 60 / 0.08), 0 10px 30px rgb(30 25 60 / 0.10);
+  }
+
+  /* ─── 4/4 · INDIGO — OSCURO ──────────────────────────────────────────── */
+  .dark[data-paleta="indigo"] {
+    --bg: 0.160 0.018 285;
+    --surface: 0.200 0.020 285;
+    --surface-2: 0.245 0.022 285;
+    --surface-raised: 0.245 0.022 285;
+    --surface-overlay: 0.288 0.024 285;
+    --hover-bg: 0.242 0.022 285;
+    --th-bg: 0.242 0.022 285;
+
+    --fg: 0.955 0.010 285;
+    --muted-fg: 0.665 0.018 285;
+    --border: 0.315 0.022 285;
+
+    --primary: 0.700 0.160 290;
+    --primary-fg: 0.175 0.030 290;
+    --primary-bg: 0.300 0.060 288;
+
+    --secondary: 0.720 0.110 190;
+    --secondary-fg: 0.175 0.028 195;
+    --secondary-bg: 0.280 0.040 190;
+
+    --success: 0.770 0.135 152;
+    --success-bg: 0.260 0.050 155;
+    --warning: 0.825 0.140 72;
+    --warning-bg: 0.265 0.050 60;
+    --destructive: 0.715 0.180 25;
+    --destructive-bg: 0.265 0.050 32;
+    --destructive-fg: 0.170 0.020 90;
+    --info: 0.760 0.110 240;
+    --info-bg: 0.260 0.030 210;
+
+    --chart-1: 0.700 0.160 290;
+    --chart-2: 0.720 0.130 330;
+    --chart-3: 0.720 0.120 240;
+    --chart-4: 0.720 0.130 155;
+
+    --acc-marcajes: 0.720 0.130 160;
+    --acc-tiempo: 0.760 0.130 75;
+    --acc-corte: 0.720 0.120 220;
+    --acc-cumplimiento: 0.720 0.130 310;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.4);
+  }
+
+  /* ─── Base del documento ──────────────────────────────────────────────── */
+  * {
+    border-color: oklch(var(--border));
+  }
+
+  body {
+    background-color: oklch(var(--bg));
+    color: oklch(var(--fg));
+  }
+
+  ::selection {
+    background-color: oklch(var(--primary) / 0.25);
+  }
+}

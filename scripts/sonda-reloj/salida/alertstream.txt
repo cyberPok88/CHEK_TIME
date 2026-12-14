@@ -1,0 +1,968 @@
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:44:36+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1106,
+		"serialNo":	21,
+		"currentEvent":	false,
+		"frontSerialNo":	20,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:49:55+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	39,
+		"serialNo":	22,
+		"currentEvent":	false,
+		"frontSerialNo":	21,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:50:09+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1031,
+		"serialNo":	23,
+		"currentEvent":	false,
+		"frontSerialNo":	22,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:50:22+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	39,
+		"serialNo":	24,
+		"currentEvent":	false,
+		"frontSerialNo":	23,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:50:33+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1031,
+		"serialNo":	25,
+		"currentEvent":	false,
+		"frontSerialNo":	24,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:51:46+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	39,
+		"serialNo":	26,
+		"currentEvent":	false,
+		"frontSerialNo":	25,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:53:04+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	37,
+		"doorNo":	1,
+		"serialNo":	27,
+		"currentEvent":	false,
+		"frontSerialNo":	26,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:53:05+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	37,
+		"doorNo":	1,
+		"serialNo":	28,
+		"currentEvent":	false,
+		"frontSerialNo":	27,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:53:06+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	37,
+		"doorNo":	1,
+		"serialNo":	29,
+		"currentEvent":	false,
+		"frontSerialNo":	28,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:53:28+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1031,
+		"serialNo":	30,
+		"currentEvent":	false,
+		"frontSerialNo":	29,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:54:54+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	80,
+		"serialNo":	31,
+		"currentEvent":	false,
+		"frontSerialNo":	30,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:56:26+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	80,
+		"serialNo":	32,
+		"currentEvent":	false,
+		"frontSerialNo":	31,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:56:32+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	80,
+		"serialNo":	33,
+		"currentEvent":	false,
+		"frontSerialNo":	32,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 660
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:57:17+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	38,
+		"cardReaderNo":	1,
+		"employeeNoString":	"junior",
+		"serialNo":	34,
+		"userType":	"normal",
+		"currentVerifyMode":	"cardOrFpOrPw",
+		"currentEvent":	false,
+		"frontSerialNo":	33,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:57:17+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	21,
+		"doorNo":	1,
+		"serialNo":	35,
+		"currentEvent":	false,
+		"frontSerialNo":	34,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:57:22+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	22,
+		"doorNo":	1,
+		"serialNo":	36,
+		"currentEvent":	false,
+		"frontSerialNo":	35,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 675
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:57:25+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	38,
+		"name":	"ulises",
+		"cardReaderNo":	1,
+		"employeeNoString":	"1",
+		"serialNo":	37,
+		"userType":	"normal",
+		"currentVerifyMode":	"cardOrFpOrPw",
+		"currentEvent":	false,
+		"frontSerialNo":	36,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:57:25+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	21,
+		"doorNo":	1,
+		"serialNo":	38,
+		"currentEvent":	false,
+		"frontSerialNo":	37,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:57:30+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	22,
+		"doorNo":	1,
+		"serialNo":	39,
+		"currentEvent":	false,
+		"frontSerialNo":	38,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T08:57:36+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	80,
+		"serialNo":	40,
+		"currentEvent":	false,
+		"frontSerialNo":	39,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-12T09:00:01+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	1038,
+		"serialNo":	41,
+		"currentEvent":	false,
+		"frontSerialNo":	40,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T01:41:20+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1024,
+		"serialNo":	42,
+		"currentEvent":	false,
+		"frontSerialNo":	41,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 559
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T01:41:20+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	5,
+		"subEventType":	22,
+		"doorNo":	1,
+		"serialNo":	43,
+		"currentEvent":	false,
+		"frontSerialNo":	42,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T01:41:23+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	1,
+		"subEventType":	1028,
+		"serialNo":	44,
+		"currentEvent":	false,
+		"frontSerialNo":	43,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T01:41:23+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1031,
+		"serialNo":	45,
+		"currentEvent":	false,
+		"frontSerialNo":	44,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 567
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T01:41:23+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	39,
+		"InternetAccess":	1,
+		"serialNo":	46,
+		"currentEvent":	false,
+		"frontSerialNo":	45,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T01:41:43+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1106,
+		"serialNo":	47,
+		"currentEvent":	false,
+		"frontSerialNo":	46,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:14:04+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	80,
+		"serialNo":	48,
+		"currentEvent":	false,
+		"frontSerialNo":	47,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:14:41+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	39,
+		"serialNo":	49,
+		"currentEvent":	false,
+		"frontSerialNo":	48,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 546
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:14:50+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	2,
+		"subEventType":	1031,
+		"serialNo":	50,
+		"currentEvent":	false,
+		"frontSerialNo":	49,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 544
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:14:56+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	80,
+		"serialNo":	51,
+		"currentEvent":	false,
+		"frontSerialNo":	50,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 582
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:21:12+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	112,
+		"remoteHostAddr":	"192.168.0.237",
+		"serialNo":	52,
+		"currentEvent":	false,
+		"frontSerialNo":	51,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 582
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:24:36+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	121,
+		"remoteHostAddr":	"192.168.0.237",
+		"serialNo":	53,
+		"currentEvent":	false,
+		"frontSerialNo":	52,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 582
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:24:44+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	122,
+		"remoteHostAddr":	"192.168.0.237",
+		"serialNo":	54,
+		"currentEvent":	false,
+		"frontSerialNo":	53,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
+Content-Disposition: form-data; name="AccessControllerEvent"
+Content-Type: application/json; charset="UTF-8"
+Content-Length: 582
+
+{
+	"ipAddress":	"192.168.0.217",
+	"portNo":	80,
+	"protocol":	"HTTP",
+	"macAddress":	"88:de:39:6b:2f:8f",
+	"channelID":	1,
+	"dateTime":	"2026-12-13T03:24:45+08:00",
+	"activePostCount":	1,
+	"eventType":	"AccessControllerEvent",
+	"eventState":	"active",
+	"eventDescription":	"Access Controller Event",
+	"shortSerialNumber":	"GQ8037770",
+	"AccessControllerEvent":	{
+		"deviceName":	"Access Controller",
+		"majorEventType":	3,
+		"subEventType":	121,
+		"remoteHostAddr":	"192.168.0.237",
+		"serialNo":	55,
+		"currentEvent":	false,
+		"frontSerialNo":	54,
+		"purePwdVerifyEnable":	true
+	}
+}
+--MIME_boundary
