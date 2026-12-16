@@ -1,19 +1,21 @@
 import type { Metadata } from "next"
-import { PlaceholderModule } from "@/components/shell/placeholder-module"
+import { redirect } from "next/navigation"
+
+import { PantallaTurnos } from "@/components/turnos/pantalla-turnos"
+import { cargarPantallaTurnos } from "@/lib/actions/turnos"
 
 export const metadata: Metadata = { title: "Turnos y horarios" }
 
 /**
- * Placeholder declarado. Se sustituye por el CRUD de su módulo; al hacerlo, su
- * fila en `submodulos` pasa a disponible y el chip del menú lo dice sin código.
+ * TURNOS — la página sólo carga y monta (Regla 1 de la anatomía).
+ *
+ * ⚠️ Sin `ver` en la ruta, al sumidero: una lista vacía parecería «no hay patrones» y
+ *    sería mentira (la RLS puede estar ocultando lo que sí existe).
  */
-export default function TurnosPage() {
-  return (
-    <PlaceholderModule
-      nombre="Turnos y horarios"
-      modulo="Tiempo"
-      href="/dashboard/turnos"
-      estado="planificado"
-    />
-  )
+export default async function TurnosPage() {
+  const resultado = await cargarPantallaTurnos()
+
+  if (!resultado.ok) redirect("/dashboard/sin-acceso")
+
+  return <PantallaTurnos datos={resultado.data} />
 }

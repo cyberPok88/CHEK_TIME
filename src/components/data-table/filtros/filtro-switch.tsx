@@ -29,7 +29,7 @@ export function FiltroSwitch({
         aria-label={etiqueta}
         onClick={() => onCambiar(!activo)}
         title={descripcion}
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-surface px-2 text-sm transition-colors hover:bg-hover-background"
+        className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-surface px-2 text-sm transition-colors hover:bg-hover-background focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
       >
         <span
           aria-hidden

@@ -161,17 +161,17 @@ export const CATALOGOS: readonly ConfigCatalogo[] = [
   // ── C3 · SU ESTRUCTURA · CENTROS ───────────────────────────────────────────
   {
     clave: "centros",
-    nombre: "Centros de trabajo",
+    nombre: "Matriz y sucursales",
     grupo: "estructura",
     modo: "tabla",
     tabla: "centros_trabajo",
     cuenta: "centros",
     descripcion:
-      "Dónde checa la gente. Cada centro tiene su zona horaria y su horario: un marcaje en Tijuana no se calcula con la hora de Cancún.",
+      "Dónde checa la gente: la matriz y sus sucursales. Cada una tiene su zona horaria y su horario: un marcaje en Tijuana no se calcula con la hora de Cancún.",
     cita: "LFT · art. 804 (centros de trabajo)",
     columnas: [
       { campo: "clave", etiqueta: "Clave", ancho: "12%" },
-      { campo: "nombre", etiqueta: "Centro", ancho: "28%" },
+      { campo: "nombre", etiqueta: "Sucursal", ancho: "28%" },
       { campo: "zona_etiqueta", etiqueta: "Zona horaria", ancho: "24%" },
       { campo: "direccion", etiqueta: "Dirección", ancho: "24%" },
       { campo: "estado", etiqueta: "Estado", tipo: "pildora", ancho: "12%", alineacion: "der" },
@@ -199,7 +199,7 @@ export const CATALOGOS: readonly ConfigCatalogo[] = [
     permiteEditar: true,
     permiteArchivar: true,
     permiteBorrar: false,
-    accionPrincipal: { etiqueta: "Nuevo centro" },
+    accionPrincipal: { etiqueta: "Nueva sucursal" },
   },
 
   // ── C4 · SU ESTRUCTURA · ÁREAS ─────────────────────────────────────────────

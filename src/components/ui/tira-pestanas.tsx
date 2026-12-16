@@ -75,14 +75,17 @@ export function TiraPestanas({
             className={cn(
               // `-mb-px` + `border-b-transparent`: la activa se come el borde de la tira y
               // su fondo es el del contenido, así parece ABIERTA hacia el panel.
-              "-mb-px inline-flex items-center gap-1.5 rounded-t-lg border px-4 pb-[10px] pt-[9px]",
+              "relative -mb-px inline-flex items-center gap-1.5 overflow-hidden rounded-t-lg border px-4 pb-[10px] pt-[9px]",
               "text-[15px] font-semibold transition-colors",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
               activa
-                ? // El «colorcito»: acento de 2 px con `inset` (no cambia el alto), texto en el
+                ? // El «colorcito»: acento de 2 px con `before` (no cambia el alto), texto en el
                   // color de marca y la píldora teñida. La superficie sigue siendo la del panel:
                   // el color ACENTÚA la pestaña, no la separa del contenido.
-                  "border-border border-b-transparent bg-background text-primary shadow-[inset_0_2px_0_0_hsl(var(--primary))]"
+                  // ⚠️ Era `hsl(var(--primary))`, pero los tokens de globals.css son oklch
+                  // descompuesto (L C H): el acento salía blanco en oscuro. Con `bg-primary`
+                  // vuelve a ser el token real (14 Dic 2026).
+                  "border-border border-b-transparent bg-background text-primary before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-primary before:content-['']"
                 : "border-border/60 border-b-transparent bg-surface-2 text-muted-foreground hover:bg-surface-2/60 hover:text-foreground",
             )}
           >

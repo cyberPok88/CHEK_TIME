@@ -35,14 +35,14 @@ export function FiltroBusqueda({
         onChange={(evento) => onCambiar(evento.target.value)}
         placeholder={placeholder}
         aria-label={etiqueta}
-        className="h-9 w-full rounded-md border border-border bg-surface pl-8 pr-8 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30"
+        className="h-9 w-full rounded-md border border-border bg-surface pl-8 pr-8 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30 [&::-webkit-search-cancel-button]:hidden"
       />
       {valor !== "" && (
         <button
           type="button"
           onClick={() => onCambiar("")}
           aria-label="Limpiar búsqueda"
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <X aria-hidden className="h-3.5 w-3.5" />
         </button>

@@ -16,7 +16,8 @@ export const TABLA = {
   tabla: "w-full border-collapse text-sm",
   encabezado: "bg-th",
   th: "h-9 whitespace-nowrap border-b border-border px-3 text-left text-[11px] font-medium uppercase tracking-wide text-muted-foreground",
-  thOrdenable: "cursor-pointer select-none transition-colors hover:text-foreground",
+  thOrdenable:
+    "cursor-pointer select-none transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
   thActivo: "text-foreground",
   thOrden: "ml-1 inline-block align-middle",
 

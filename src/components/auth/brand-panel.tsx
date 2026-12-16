@@ -1,4 +1,4 @@
-const HORAS = Array.from({ length: 24 }, (_, hora) => hora)
+import Image from "next/image"
 
 /**
  * PANEL DE IDENTIDAD de las pantallas publicas.
@@ -7,51 +7,44 @@ const HORAS = Array.from({ length: 24 }, (_, hora) => hora)
  * tema, un panel permanentemente oscuro junto a un formulario claro no se lee
  * como identidad: se lee como un parche, y en la paleta clara la costura se ve.
  *
- * ⚠️ El motivo es una FRANJA HORARIA, no una greca. ChekTime registra tiempo:
- * 24 marcas de hora y un tramo resaltado (la jornada) dicen lo que hace el
- * producto sin ilustrar nada. El motivo se dibuja sobre currentColor con
- * text-foreground, asi que se invierte solo en modo oscuro.
+ * ⚠️ La marca es el LOGO de la app (`/img/logo.png`), no un wordmark de texto.
+ * El PNG viene en negro sobre transparente: `dark:invert` lo vuelve blanco en
+ * modo oscuro sin necesitar un segundo archivo. Por eso este bloque necesita
+ * que la clase `dark` siga viviendo en <html> (next-themes).
  *
- * ⚠️ hidden lg:flex — en el telefono este panel no existe. Por eso el wordmark
+ * ⚠️ La composicion es una sola pieza: logo centrado y el tagline justo debajo.
+ * El PNG trae margen transparente (su contenido ocupa ~75% del cuadro), por eso
+ * el texto lleva margen negativo: sin el, el hueco se ve como si el texto
+ * estuviera "muy abajo" aunque este pegado a la caja de la imagen.
+ *
+ * ⚠️ hidden lg:flex — en el telefono este panel no existe. Por eso el logo
  * compacto vive dentro del formulario (ver pantalla-auth.tsx).
  */
 export function BrandPanel() {
   return (
-    <aside className="relative hidden overflow-hidden bg-surface lg:flex lg:flex-col lg:justify-between lg:p-12">
-      <svg
+    <aside className="relative hidden overflow-hidden border-r border-border bg-surface lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+      {/* Halo de marca: el acento del tema, sin color literal */}
+      <div
         aria-hidden="true"
-        viewBox="0 0 480 240"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      >
-        {/* Las 24 horas, con marca mas alta cada 3 y cada 6 */}
-        <g className="text-foreground" opacity="0.045">
-          {HORAS.map((hora) => {
-            const x = 8 + hora * 19.5
-            const alto = hora % 6 === 0 ? 26 : hora % 3 === 0 ? 16 : 9
-            return (
-              <rect key={hora} x={x} y={120 - alto} width={1.5} height={alto} fill="currentColor" />
-            )
-          })}
-          <line x1="0" y1="120" x2="480" y2="120" stroke="currentColor" strokeWidth="1" />
-        </g>
+        className="pointer-events-none absolute -right-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl"
+      />
 
-        {/* El unico acento de la pantalla: la jornada, de las 8 a las 18 */}
-        <g className="text-primary">
-          <rect x="164" y="116" width="191" height="3" rx="1.5" fill="currentColor" opacity="0.85" />
-          <rect x="162" y="111" width="4" height="13" rx="2" fill="currentColor" />
-          <rect x="353" y="111" width="4" height="13" rx="2" fill="currentColor" />
-        </g>
-      </svg>
+      <div className="relative flex flex-1 flex-col items-center justify-center gap-6 text-center">
+        <Image
+          src="/img/logo.png"
+          alt="ChekTime"
+          width={2000}
+          height={2000}
+          sizes="(min-width: 1280px) 384px, 288px"
+          className="h-72 w-72 dark:invert xl:h-96 xl:w-96"
+        />
 
-      <div className="relative space-y-2">
-        <p className="text-2xl font-bold tracking-tight">ChekTime</p>
-        <p className="max-w-xs text-sm text-muted-foreground">
+        <p className="-mt-16 max-w-sm text-2xl font-semibold leading-tight tracking-tight xl:-mt-20 xl:text-3xl">
           Cumple y registra tus jornadas.
         </p>
       </div>
 
-      <p className="relative text-xs text-muted-foreground">
+      <p className="relative text-center text-xs text-muted-foreground">
         Registro electrónico de jornada · México
       </p>
     </aside>

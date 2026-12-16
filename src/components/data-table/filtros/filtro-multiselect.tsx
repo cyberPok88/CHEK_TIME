@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { TABLA } from "@/components/data-table/estilos-tabla"
@@ -27,14 +27,24 @@ export function FiltroMultiselect({
   className?: string
 }) {
   const [abierto, setAbierto] = useState(false)
+  const contenedor = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!abierto) return
     const alTeclear = (evento: KeyboardEvent) => {
       if (evento.key === "Escape") setAbierto(false)
     }
+    const alClicFuera = (evento: MouseEvent) => {
+      if (contenedor.current && !contenedor.current.contains(evento.target as Node)) {
+        setAbierto(false)
+      }
+    }
     document.addEventListener("keydown", alTeclear)
-    return () => document.removeEventListener("keydown", alTeclear)
+    document.addEventListener("mousedown", alClicFuera)
+    return () => {
+      document.removeEventListener("keydown", alTeclear)
+      document.removeEventListener("mousedown", alClicFuera)
+    }
   }, [abierto])
 
   const alternar = (valor: string) => {
@@ -42,22 +52,25 @@ export function FiltroMultiselect({
   }
 
   return (
-    <div className={cn("relative flex flex-col gap-1", className)}>
+    <div ref={contenedor} className={cn("relative flex flex-col gap-1", className)}>
       <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
         {etiqueta}
       </span>
 
       <Button
         variant="outline"
-        size="sm"
+        size="md"
         onClick={() => setAbierto((previo) => !previo)}
         aria-expanded={abierto}
-        className="justify-between"
+        className="min-w-32 justify-between px-3 font-normal"
       >
         <span className="truncate">
           {valores.length === 0 ? "Todos" : `${valores.length} seleccionados`}
         </span>
-        <ChevronDown aria-hidden className="ml-2 h-3.5 w-3.5 opacity-60" />
+        <ChevronDown
+          aria-hidden
+          className={cn("ml-2 h-3.5 w-3.5 opacity-60 transition-transform", abierto && "rotate-180")}
+        />
       </Button>
 
       {abierto && (

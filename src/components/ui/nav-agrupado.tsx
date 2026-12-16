@@ -57,20 +57,20 @@ export type TonoNavAgrupado = "base" | "seccion"
 /** Los dos rostros. Todo por tokens: la pieza no tiene colores literales. */
 const TONO = {
   base: {
-    grupo: "h-8 gap-2 px-2 text-[9.5px] tracking-[0.09em]",
+    grupo: "h-8 gap-2 px-2 text-[9.5px] tracking-[0.09em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     grupoIcono: "h-3.5 w-3.5 shrink-0",
     lista: "mt-0.5 pl-2",
-    item: "gap-2 rounded-md px-2 py-1.5 text-[12.5px] border-l-[3px] border-transparent",
+    item: "gap-2 rounded-md px-2 py-1.5 text-[12.5px] border-l-[3px] border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     itemIcono: "h-3.5 w-3.5 shrink-0 opacity-70",
     activo: "bg-primary-bg font-semibold text-primary",
     cuenta: "bg-surface-2 text-muted-foreground",
     cuentaActiva: "bg-primary text-primary-fg",
   },
   seccion: {
-    grupo: "h-9 gap-2.5 px-2 text-[11px] tracking-[0.08em]",
+    grupo: "h-9 gap-2.5 px-2 text-[11px] tracking-[0.08em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     grupoIcono: "h-4 w-4 shrink-0",
     lista: "mt-1 ml-3 space-y-0.5 border-l border-border pl-3",
-    item: "gap-2.5 rounded-r-md px-2.5 py-2 text-[13.5px] border-l-[3px] -ml-3 pl-3 border-transparent",
+    item: "gap-2.5 rounded-r-md px-2.5 py-2 text-[13.5px] border-l-[3px] -ml-3 pl-3 border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     itemIcono: "h-4 w-4 shrink-0 opacity-75",
     activo: "border-primary bg-primary font-semibold text-primary-fg shadow-sm",
     cuenta: "bg-surface text-muted-foreground",

@@ -1,19 +1,19 @@
 import type { Metadata } from "next"
-import { PlaceholderModule } from "@/components/shell/placeholder-module"
+import { redirect } from "next/navigation"
+
+import { PantallaIncidencias } from "@/components/incidencias/pantalla-incidencias"
+import { cargarPantallaIncidencias } from "@/lib/actions/incidencias"
 
 export const metadata: Metadata = { title: "Incidencias" }
 
 /**
- * Placeholder declarado. Se sustituye por el CRUD de su módulo; al hacerlo, su
- * fila en `submodulos` pasa a disponible y el chip del menú lo dice sin código.
+ * INCIDENCIAS — la página solo carga y monta (Regla 1 de la anatomía).
+ *
+ * ⚠️ Sin `ver` en la ruta, al sumidero: una bandeja vacía parecería «no hay
+ *    incidencias» y sería mentira.
  */
-export default function IncidenciasPage() {
-  return (
-    <PlaceholderModule
-      nombre="Incidencias"
-      modulo="Incidencias"
-      href="/dashboard/incidencias"
-      estado="planificado"
-    />
-  )
+export default async function IncidenciasPage() {
+  const resultado = await cargarPantallaIncidencias()
+  if (!resultado.ok) redirect("/dashboard/sin-acceso")
+  return <PantallaIncidencias datos={resultado.data} />
 }

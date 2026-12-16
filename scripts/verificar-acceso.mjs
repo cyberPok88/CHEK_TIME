@@ -134,7 +134,7 @@ check(
 )
 
 // ── 10. El selector de tema del acceso (lo hizo la 0.5: aquí se VERIFICA) ────────────
-check("el acceso conserva el conmutador de tema", "si", /ThemeSwitcher/.test(pantallaAuth) ? "si" : "no")
+check("el acceso conserva el conmutador de tema", "si", /<Apariencia/.test(pantallaAuth) ? "si" : "no")
 
 // ── 11. La política de contraseña NO se duplica ──────────────────────────────────────
 check(

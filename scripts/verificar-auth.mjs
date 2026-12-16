@@ -136,14 +136,16 @@ try {
   idEmpresa = alta.json?.empresa_id
   check("3. ⭐ el alta responde", "si", idEmpresa ? "si" : "no")
   check("4. ⭐ crea 4 roles", 4, alta.json?.roles)
-  // ⚠️ 108 = 29 filas de navegación (13+8+6+2) + 79 de acción (38+23+13+5).
-  // Antes eran 72 con la semilla mínima de la P9; el anexo 0.4/P12 la completó
-  // y el número se actualizó con el valor MEDIDO, no con el esperado.
-  check("5. ⭐ crea las filas de la matriz de permisos", 108, alta.json?.permisos)
+  // ⚠️ 148 = filas de la matriz de permisos medidas el 16 Dic 2026 tras M48
+  // (M43: RH/supervisor ganan crear en correcciones y el trabajador pierde
+  // editar; M48: /dashboard/cortes con crear/editar para admin/RH/superadmin,
+  // supervisor ver y navegación del alta). Antes eran 142. El número se
+  // actualiza con el valor MEDIDO, no con el esperado.
+  check("5. ⭐ crea las filas de la matriz de permisos", 148, alta.json?.permisos)
 
   const despues = await rpc(a.token, "obtener_sesion_completa")
   const ses = despues.json
-  check("6. ⭐ la sesión trae 13 pantallas", 13, ses?.permisos_navegacion?.length)
+  check("6. ⭐ la sesión trae 15 pantallas", 15, ses?.permisos_navegacion?.length)
   check("7. el rol es Administrador", "Administrador", ses?.rol?.nombre)
   check("8. el centro es el pedido", "Matriz Verificación", ses?.centro?.nombre)
 
@@ -220,6 +222,16 @@ try {
   // ══ LIMPIEZA — deja el proyecto como estaba ══════════════════════════════
   console.log("\n  limpiando…")
   if (idEmpresa) {
+    // La empresa de prueba nace con los motivos del sistema; el trigger
+    // `tr_proteger_motivos` impide borrarlos directamente. Se marcan como no
+    // sistema SOLO en la empresa desechable para que su borrado en cascada
+    // pueda limpiar el alta de prueba (la protección sigue intacta para las
+    // empresas reales y para cualquier borrado directo de motivos).
+    await pedir(`/rest/v1/motivos_incidencia?id_empresa=eq.${idEmpresa}`, {
+      method: "PATCH",
+      headers: admin({ Prefer: "return=minimal" }),
+      body: JSON.stringify({ es_sistema: false }),
+    })
     await pedir(`/rest/v1/empresas?id=eq.${idEmpresa}`, { method: "DELETE", headers: admin() })
   }
   for (const id of [idInvitado, idAdmin]) {

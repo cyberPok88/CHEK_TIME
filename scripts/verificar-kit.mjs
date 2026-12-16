@@ -70,9 +70,12 @@ const conDominio = archivos.filter((f) =>
 check("archivos del kit que mencionan un dominio", 0, conDominio.length)
 if (conDominio.length) console.log("    " + conDominio.map((f) => path.basename(f)).join(", "))
 
-// 2. Sin colores literales.
+// 2. Sin colores literales. Se incluye hsl() y oklch() en código: los tokens del
+//    proyecto son componentes descompuestos y usarlos como función de color
+//    (p. ej. hsl(var(--primary))) pinta un color ajeno — el acento blanco que
+//    tuvo la tira de pestañas el 14 Dic 2026.
 const literales = archivos.filter((f) =>
-  /#[0-9a-fA-F]{3,6}\b|\brgb\(|\boklch\(/.test(sinComentarios(fs.readFileSync(f, "utf8"))),
+  /#[0-9a-fA-F]{3,6}\b|\brgb\(|\bhsl\(|\boklch\(/.test(sinComentarios(fs.readFileSync(f, "utf8"))),
 )
 check("archivos con colores literales", 0, literales.length)
 if (literales.length) console.log("    " + literales.map((f) => path.basename(f)).join(", "))
@@ -141,7 +144,7 @@ if (!fs.existsSync(PROMOVIDA)) {
   check(
     "la pieza promovida sin colores literales",
     0,
-    /#[0-9a-fA-F]{3,6}\b|\brgb\(|\boklch\(/.test(promovida) ? 1 : 0,
+    /#[0-9a-fA-F]{3,6}\b|\brgb\(|\bhsl\(|\boklch\(/.test(promovida) ? 1 : 0,
   )
   check(
     "la pieza promovida sin router ni stores",
@@ -150,6 +153,7 @@ if (!fs.existsSync(PROMOVIDA)) {
   )
   // El grupo es CONTROLADO: el estado plegado vive en quien la usa, no aquí.
   check("la pieza promovida no guarda el estado del grupo", 0, /useState|useSidebar/.test(promovida) ? 1 : 0)
+
 }
 
 // 7. ⭐ LA SEGUNDA PIEZA PROMOVIDA (Guía 1.1 → kit): la tira de pestañas.
@@ -168,7 +172,7 @@ if (!fs.existsSync(PESTANAS)) {
   check(
     "la tira sin colores literales",
     0,
-    /#[0-9a-fA-F]{3,6}\b|\brgb\(|\boklch\(/.test(pestanas) ? 1 : 0,
+    /#[0-9a-fA-F]{3,6}\b|\brgb\(|\bhsl\(|\boklch\(/.test(pestanas) ? 1 : 0,
   )
   check(
     "la tira sin router ni stores",

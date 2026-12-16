@@ -1,19 +1,20 @@
 import type { Metadata } from "next"
-import { PlaceholderModule } from "@/components/shell/placeholder-module"
+import { redirect } from "next/navigation"
 
-export const metadata: Metadata = { title: "Cortes de periodo" }
+import { PantallaCortes } from "@/components/calculo/pantalla-cortes"
+import { cargarPantallaCortes } from "@/lib/actions/calculo"
+
+export const metadata: Metadata = { title: "Cálculo y cortes" }
 
 /**
- * Placeholder declarado. Se sustituye por el CRUD de su módulo; al hacerlo, su
- * fila en `submodulos` pasa a disponible y el chip del menú lo dice sin código.
+ * CORTES — la página solo carga y monta (Regla 1 de la anatomía).
+ *
+ * ⚠️ Sin `ver` en la ruta, al sumidero: un listado vacío parecería «no hay cortes» y
+ *    sería mentira (la RLS puede estar ocultando lo que sí existe).
  */
-export default function CortesPage() {
-  return (
-    <PlaceholderModule
-      nombre="Cortes de periodo"
-      modulo="Cálculo"
-      href="/dashboard/cortes"
-      estado="planificado"
-    />
-  )
+export default async function CortesPage({ searchParams }: { searchParams: Promise<{ pestana?: string }> }) {
+  const params = await searchParams
+  const resultado = await cargarPantallaCortes(params?.pestana)
+  if (!resultado.ok) redirect("/dashboard/sin-acceso")
+  return <PantallaCortes datos={resultado.data} />
 }

@@ -7,11 +7,13 @@ import {
   Lock,
   Pencil,
   Plus,
+  RefreshCw,
   Trash2,
   UserPlus,
   type LucideIcon,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { useAccionesPagina } from "@/lib/stores/acciones-pagina-store"
 import type { AccionClave, ToolbarVariant } from "@/types/shell"
 
@@ -42,21 +44,28 @@ const ICONOS: Record<AccionClave, LucideIcon> = {
 }
 
 export function BotonBarra({
+  id,
   accion,
   label,
   variant,
 }: {
+  /** El id del botón en `toolbar-config.ts`: el store se indexa por este, no por la acción. */
+  id: string
   accion: AccionClave
   /** La del catálogo: es el respaldo mientras la pantalla no registra la suya. */
   label: string
   variant: ToolbarVariant
 }) {
-  const registrada = useAccionesPagina((estado) => estado.acciones[accion])
+  const registrada = useAccionesPagina((estado) => estado.acciones[id])
 
   // Lo que la pantalla declaró manda. `??` y no `||`: una etiqueta vacía es un error de la
   // pantalla, no una invitación a usar la del catálogo en silencio.
   const texto = registrada?.label ?? label
-  const Icono = ICONOS[accion] ?? Plus
+  // El icono de la acción es el respaldo; la pantalla puede sustituirlo por una clave
+  // serializable (`icono: "refrescar"`). Un componente de React no cruza del servidor.
+  const Icono = registrada?.icono === "refrescar" ? RefreshCw : (ICONOS[accion] ?? Plus)
+  const grande = registrada?.tamano === "grande"
+  const aviso = Boolean(registrada?.aviso)
 
   if (registrada?.oculta) return null
 
@@ -69,11 +78,15 @@ export function BotonBarra({
     <Button
       variant={registrada?.variant ?? variant}
       size="sm"
+      className={cn(
+        grande && "h-12 px-5 text-lg",
+        aviso && "border-warning/40 bg-warning-bg text-warning hover:bg-warning-bg/70",
+      )}
       disabled={!viva}
       onClick={registrada?.onEjecutar}
       title={viva ? texto : `${texto} — ${motivo}`}
     >
-      <Icono aria-hidden className="h-3.5 w-3.5" />
+      <Icono aria-hidden className={grande ? "h-5 w-5" : "h-3.5 w-3.5"} />
       {texto}
     </Button>
   )

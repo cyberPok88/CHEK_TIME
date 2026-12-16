@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agente de reloj local</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <h1>Agente de reloj local</h1>
+          <p class="sub">Herramienta local del técnico · ISAPI en la LAN · Guía 1.7</p>
+        </div>
+        <span class="local-pill">127.0.0.1</span>
+      </header>
+
+      <ol class="steps" aria-label="Pasos del agente">
+        <li class="step actual" data-paso="1" aria-current="step">
+          <span class="num">1</span>
+          <span>Conexión</span>
+        </li>
+        <li class="step" data-paso="2">
+          <span class="num">2</span>
+          <span>Identidad</span>
+        </li>
+        <li class="step" data-paso="3">
+          <span class="num">3</span>
+          <span>Configuración</span>
+        </li>
+        <li class="step" data-paso="4">
+          <span class="num">4</span>
+          <span>Resultado</span>
+        </li>
+      </ol>
+
+      <noscript>
+        <p class="aviso error">El portal del agente necesita JavaScript. Actívalo en este navegador y recarga.</p>
+      </noscript>
+
+      <section id="paso-1" class="card" aria-labelledby="titulo-1">
+        <header class="step-head">
+          <p class="eyebrow">Paso 1 de 4</p>
+          <h2 id="titulo-1" tabindex="-1">Conexión</h2>
+        </header>
+
+        <form id="form-conexion" class="stack" autocomplete="off">
+          <label class="field">
+            <span>IP del reloj</span>
+            <input
+              id="ip"
+              name="ip"
+              type="text"
+              inputmode="decimal"
+              placeholder="192.168.0.217"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Usuario</span>
+              <input
+                id="usuario"
+                name="usuario"
+                type="text"
+                placeholder="admin"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              >
+            </label>
+            <label class="field">
+              <span>Contraseña</span>
+              <input
+                id="contrasena"
+                name="contrasena"
+                type="password"
+                autocomplete="off"
+                required
+              >
+            </label>
+          </div>
+
+          <div class="row">
+            <button id="btn-conectar" class="btn primary" type="submit">Conectar</button>
+            <span class="hint">ISAPI Digest</span>
+          </div>
+
+          <p id="error-conexion" class="aviso error" role="alert" hidden></p>
+
+          <p class="hint">
+            La contraseña solo vive en la memoria del servidor local; no se guarda en disco ni
+            se envía a Supabase. Al cerrar la ventana de consola, la sesión desaparece.
+          </p>
+        </form>
+      </section>
+
+      <section id="paso-2" class="card" aria-labelledby="titulo-2" hidden>
+        <header class="step-head">
+          <p class="eyebrow">Paso 2 de 4</p>
+          <h2 id="titulo-2" tabindex="-1">Identidad</h2>
+        </header>
+
+        <dl class="kv">
+          <div>
+            <dt>Modelo</dt>
+            <dd id="identidad-modelo">—</dd>
+          </div>
+          <div>
+            <dt>NS corto</dt>
+            <dd>
+              <span class="code strong" id="identidad-ns">—</span>
+              <button id="btn-copiar-ns" class="btn small" type="button">Copiar NS</button>
+            </dd>
+          </div>
+          <div class="wide">
+            <dt>Serie completa</dt>
+            <dd class="code" id="identidad-serie">—</dd>
+          </div>
+          <div>
+            <dt>Firmware</dt>
+            <dd id="identidad-firmware">—</dd>
+          </div>
+          <div>
+            <dt>Hora del reloj</dt>
+            <dd id="identidad-hora">—</dd>
+          </div>
+          <div>
+            <dt>Zona horaria</dt>
+            <dd id="identidad-zona">—</dd>
+          </div>
+          <div class="wide">
+            <dt>httpHosts actual</dt>
+            <dd id="identidad-hosts">—</dd>
+          </div>
+        </dl>
+
+        <div id="identidad-avisos" class="stack"></div>
+
+        <div class="row">
+          <button id="btn-continuar" class="btn primary" type="button">Continuar</button>
+          <span class="hint">El NS es el código de enlace que se captura en la app.</span>
+        </div>
+      </section>
+
+      <section id="paso-3" class="card" aria-labelledby="titulo-3" hidden>
+        <header class="step-head">
+          <p class="eyebrow">Paso 3 de 4</p>
+          <h2 id="titulo-3" tabindex="-1">Configuración</h2>
+        </header>
+
+        <form id="form-configuracion" class="stack" autocomplete="off">
+          <label class="field">
+            <span>URL de ingesta (copiada de la app)</span>
+            <input
+              id="url-ingesta"
+              name="url-ingesta"
+              type="url"
+              placeholder="https://…/functions/v1/ingesta?token=…"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+          </label>
+
+          <dl class="kv">
+            <div class="wide">
+              <dt>NS del reloj</dt>
+              <dd>
+                <span class="code strong" id="ns-reloj">—</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="aviso warn">
+            <strong>Compara el NS a ojo.</strong> El agente no recibe el NS de la app; el técnico
+            confirma que el NS que muestra la app sea el mismo que el del reloj antes de aplicar.
+          </div>
+
+          <div class="row">
+            <button id="btn-aplicar" class="btn primary" type="submit">Aplicar configuración</button>
+            <span class="hint">Valida https, /functions/v1/ingesta y token.</span>
+          </div>
+
+          <p id="error-configuracion" class="aviso error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="paso-4" class="card" aria-labelledby="titulo-4" hidden>
+        <header class="step-head">
+          <p class="eyebrow">Paso 4 de 4</p>
+          <h2 id="titulo-4" tabindex="-1">Resultado</h2>
+        </header>
+
+        <div class="row">
+          <span id="resultado-estado" class="pill ok">httpHosts verificado</span>
+          <span id="resultado-motivo" class="hint"></span>
+        </div>
+
+        <dl class="kv">
+          <div>
+            <dt>Slot usado</dt>
+            <dd id="resultado-slot">—</dd>
+          </div>
+          <div class="wide">
+            <dt>Lectura de vuelta</dt>
+            <dd id="resultado-lectura">—</dd>
+          </div>
+        </dl>
+
+        <div class="aviso info">
+          <strong>La entrega se confirma en la app:</strong> “En línea” (latido ≤ 30 s) o una
+          checada de prueba. El agente no consulta Supabase.
+        </div>
+
+        <div class="row">
+          <button id="btn-volver-conectar" class="btn" type="button">Volver a conectar</button>
+          <button id="btn-cerrar" class="btn primary" type="button">Cerrar agente</button>
+        </div>
+
+        <p id="cerrar-nota" class="hint" hidden>
+          Cierra esta pestaña y la ventana de consola para detener el agente local.
+        </p>
+      </section>
+
+      <footer class="foot">
+        No se descarga desde la app · No llama a Supabase · No guarda historial
+      </footer>
+    </main>
+  </body>
+</html>

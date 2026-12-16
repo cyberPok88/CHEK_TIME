@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { create } from "zustand"
-import type { AccionClave, ToolbarVariant } from "@/types/shell"
+import type { ToolbarVariant } from "@/types/shell"
 
 /**
  * REGISTRO DE ACCIONES DE PÁGINA.
@@ -18,10 +18,18 @@ import type { AccionClave, ToolbarVariant } from "@/types/shell"
  *    (`toolbar-config.ts`) sigue decidiendo qué acciones existen en la ruta y el RBAC
  *    cuáles permite; esto decide cómo se leen y cuáles se pintan. Sin `label`, la barra
  *    dice lo que dijo el catálogo; con él, dice lo que la pestaña hace de verdad.
+ *
+ * ⚠️ **Desde la 1.3 el mapa se indexa por el `id` del botón** (el de `toolbar-config.ts`),
+ *    NO por la acción RBAC. Hasta la 1.2 la clave era la acción (`editar`, `crear`…), y
+ *    dos botones de la misma ruta con la misma acción —«Conciliar padrón» y «Patrón de
+ *    marcaje», ambos `editar`— quedaban con un solo manejador y una de las dos cosas no
+ *    se podía hacer. El `accion` sigue decidiendo el permiso y el icono; el `id` decide
+ *    QUÉ botón de la pantalla es. Todas las rutas anteriores usan id === acción, así que
+ *    siguen funcionando sin cambios.
  */
 export type AccionDePagina = {
-  /** La clave del catálogo (0.4): ver · crear · editar · borrar · exportar · aprobar · cerrar · invitar */
-  id: AccionClave
+  /** El `id` del botón en `toolbar-config.ts` (no la acción RBAC). */
+  id: string
   onEjecutar: () => void
   /**
    * La etiqueta REAL de esta pestaña. Manda sobre la del catálogo.
@@ -33,6 +41,24 @@ export type AccionDePagina = {
   label?: string
   /** La variante real de esta pestaña. Sin ella manda la del catálogo. */
   variant?: ToolbarVariant
+  /**
+   * Icono serializable que sustituye al de la acción (p. ej. `refrescar`).
+   * La pantalla puede pedir un icono que la acción RBAC no tiene — el
+   * «Actualizar» es `ver` (permiso) pero se pinta con `RefreshCw`.
+   */
+  icono?: "refrescar"
+  /**
+   * Tamaño del botón: `grande` = 1.5× el de la barra (pedido del dueño,
+   * 14 Dic 2026). Sin él, el botón es el `sm` de siempre.
+   */
+  tamano?: "normal" | "grande"
+  /**
+   * Pinta el botón con los tokens de **aviso** (`warning` / `warning-bg`), sin
+   * añadir una variante nueva al kit: la barra lo usa para «Actualizar», que es
+   * de lectura (`ver`) pero debe llamar la atención sin competir con las
+   * acciones primarias. El `variant` sigue siendo el de la barra.
+   */
+  aviso?: boolean
   /**
    * No pintar el botón en esta pestaña.
    *
@@ -47,7 +73,7 @@ export type AccionDePagina = {
 }
 
 type EstadoAccionesPagina = {
-  acciones: Partial<Record<AccionClave, AccionDePagina>>
+  acciones: Record<string, AccionDePagina | undefined>
   registrar: (acciones: AccionDePagina[]) => void
   limpiar: () => void
 }
@@ -57,9 +83,10 @@ export const useAccionesPagina = create<EstadoAccionesPagina>((set) => ({
 
   registrar: (acciones) =>
     set({
-      acciones: Object.fromEntries(
-        acciones.map((accion) => [accion.id, accion]),
-      ) as Partial<Record<AccionClave, AccionDePagina>>,
+      acciones: Object.fromEntries(acciones.map((accion) => [accion.id, accion])) as Record<
+        string,
+        AccionDePagina
+      >,
     }),
 
   limpiar: () => set({ acciones: {} }),

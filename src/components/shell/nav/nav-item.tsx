@@ -33,7 +33,7 @@ export function NavItem({
         "group relative flex items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors",
         "h-11 md:h-[34px]",
         activo
-          ? "bg-surface-raised font-medium text-primary"
+          ? "bg-primary-bg font-medium text-primary"
           : "text-muted-foreground hover:bg-hover-background hover:text-foreground",
       )}
     >

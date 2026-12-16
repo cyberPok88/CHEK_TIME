@@ -39,9 +39,18 @@ export function ColumnSelector({
     const alTeclear = (evento: KeyboardEvent) => {
       if (evento.key === "Escape") setAbierto(false)
     }
+    const alClicFuera = (evento: MouseEvent) => {
+      if (contenedor.current && !contenedor.current.contains(evento.target as Node)) {
+        setAbierto(false)
+      }
+    }
 
     document.addEventListener("keydown", alTeclear)
-    return () => document.removeEventListener("keydown", alTeclear)
+    document.addEventListener("mousedown", alClicFuera)
+    return () => {
+      document.removeEventListener("keydown", alTeclear)
+      document.removeEventListener("mousedown", alClicFuera)
+    }
   }, [abierto])
 
   const alternar = (id: string) => {
@@ -54,10 +63,11 @@ export function ColumnSelector({
     <div ref={contenedor} className={cn("relative", className)}>
       <Button
         variant="outline"
-        size="sm"
+        size="md"
         onClick={() => setAbierto((previo) => !previo)}
         aria-expanded={abierto}
         aria-controls={idPanel}
+        className="px-3"
       >
         <Columns3 aria-hidden className="h-3.5 w-3.5" />
         Columnas

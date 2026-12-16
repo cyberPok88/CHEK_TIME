@@ -20,7 +20,7 @@ export interface Espacio {
 /** El orden de este arreglo es el orden del menú. */
 export const ESPACIOS: Espacio[] = [
   { id: "jornada", nombre: "Mi jornada", sub: "Marcar y corregir" },
-  { id: "equipo", nombre: "Equipo", sub: "Personas, horarios y canales" },
+  { id: "equipo", nombre: "Equipo", sub: "Personas, horarios y dispositivos" },
   { id: "cumplimiento", nombre: "Cumplimiento", sub: "Incidencias, cortes y evidencia" },
   { id: "analisis", nombre: "Análisis", sub: "Horas por persona y exportaciones" },
   { id: "administracion", nombre: "Administración", sub: "Empresa y permisos" },
@@ -29,12 +29,15 @@ export const ESPACIOS: Espacio[] = [
 /** El cajón de lo que no tiene espacio asignado. */
 const OTROS = "otros"
 
-/** A qué espacio pertenece cada una de las 13 pantallas del catálogo. */
+/** A qué espacio pertenece cada una de las pantallas del catálogo. */
 const ESPACIO_POR_CLAVE: Record<string, string> = {
   marcajes: "jornada",
   correcciones: "jornada",
   empleados: "equipo",
   turnos: "equipo",
+  // Guía 1.2 — la programación semanal vive junto a turnos: se asignan patrones por día.
+  programacion: "equipo",
+  // 1.7 — la clave interna sigue siendo `canales`; la pantalla visible es Dispositivos.
   canales: "equipo",
   incidencias: "cumplimiento",
   cortes: "cumplimiento",
@@ -59,7 +62,8 @@ const DESCRIPCION: Record<string, string> = {
   correcciones: "Ajusta un marcaje olvidado",
   empleados: "Altas, datos y bajas",
   turnos: "Horarios y patrones",
-  canales: "Reloj, kiosco y app",
+  programacion: "Asigna patrones por día",
+  canales: "Relojes checadores",
   incidencias: "Retardos, faltas y permisos",
   cortes: "Cierra el periodo",
   acuerdos: "Firma de la jornada",

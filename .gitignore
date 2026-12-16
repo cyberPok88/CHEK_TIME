@@ -43,3 +43,4 @@ next-env.d.ts
 # excluded local folders
 /GUIAS/
 /docs/
+/_pdfcheck/

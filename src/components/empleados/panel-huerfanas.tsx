@@ -25,10 +25,11 @@ import { fechaCorta, type Huerfana } from "@/types/empleados"
  *      sin ligar — `v_huerfanas` se calcula desde `evento_reloj` y no sabe del padrón. Se avisan
  *      en vez de esconderse: borrarlas de la vista sin decirlo sería peor que el hueco.
  *
- * ⚠️ **Lo que NO hace, y es límite de la 1.3:** no liga las checadas viejas al empleado recién
- *    creado (**vinculación retroactiva, RN-6**) ni genera `marcajes` (**clasificación de
- *    dirección** — el equipo no informa si fue entrada o salida). Las checadas **nuevas** de esa
- *    persona ya caen ligadas desde el primer dedo.
+ * ⚠️ **Lo que NO hace este panel:** ligar por sí mismo las checadas viejas al empleado recién
+ *    creado. Eso lo dispara la **página** de Empleados al recibir `onGuardado`: llama
+ *    `vincularHuerfanas({ origen: 'alta' })` de la 1.3 (RN-6). Las checadas **nuevas** de esa
+ *    persona ya caen ligadas desde el primer dedo; las **ya identificadas** se vinculan en
+ *    Marcajes → Sin identificar.
  */
 
 const ETIQUETA =
@@ -158,8 +159,9 @@ export function PanelHuerfanas({
               : "son de personas que ya están"}{" "}
             en el padrón, pero sus checadas <b className="text-foreground">anteriores</b> al alta
             quedaron sin ligar. Unirlas a su expediente es la{" "}
-            <b className="text-foreground">vinculación retroactiva</b>, que llega con los marcajes.
-            Las checadas nuevas de esa persona ya caen ligadas.
+            <b className="text-foreground">vinculación retroactiva</b>, ya disponible en Marcajes →
+            Sin identificar. Las checadas nuevas de esa persona ya caen ligadas (y el alta desde
+            esta bandeja ya liga las previas).
           </p>
         </div>
       )}

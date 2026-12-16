@@ -112,9 +112,20 @@ export function DataTable<T>({
                         activa ? (direccion === "asc" ? "ascending" : "descending") : "none"
                       }
                       className={cn(TABLA.th, ordenable && TABLA.thOrdenable, activa && TABLA.thActivo)}
+                      tabIndex={ordenable ? 0 : undefined}
                       onClick={
                         ordenable
                           ? () => onOrden?.(siguienteOrden(orden ?? ORDEN_INICIAL, columna.id))
+                          : undefined
+                      }
+                      onKeyDown={
+                        ordenable
+                          ? (evento) => {
+                              if (evento.key === "Enter" || evento.key === " ") {
+                                evento.preventDefault()
+                                onOrden?.(siguienteOrden(orden ?? ORDEN_INICIAL, columna.id))
+                              }
+                            }
                           : undefined
                       }
                     >
@@ -162,12 +173,24 @@ export function DataTable<T>({
                       onFilaClic && TABLA.filaClicable,
                       seleccionada && TABLA.filaSeleccionada,
                     )}
+                    tabIndex={onFilaClic ? 0 : undefined}
                     onClick={
                       onFilaClic
                         ? (evento) => {
                             const objetivo = evento.target as HTMLElement
                             if (objetivo.closest("button, a, input, select, label")) return
                             onFilaClic(fila.original)
+                          }
+                        : undefined
+                    }
+                    onKeyDown={
+                      onFilaClic
+                        ? (evento) => {
+                            if (evento.target !== evento.currentTarget) return
+                            if (evento.key === "Enter" || evento.key === " ") {
+                              evento.preventDefault()
+                              onFilaClic(fila.original)
+                            }
                           }
                         : undefined
                     }

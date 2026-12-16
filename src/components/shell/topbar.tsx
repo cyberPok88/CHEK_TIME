@@ -1,7 +1,7 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { Menu } from "lucide-react"
+import { Building2, Menu } from "lucide-react"
 import { Apariencia } from "./apariencia"
 import { Avatar } from "./avatar"
 import { BotonSalir } from "@/components/auth/boton-salir"
@@ -48,7 +48,13 @@ export function Topbar({
         <h1 className="truncate text-sm font-semibold tracking-tight">{titulo}</h1>
       </div>
 
-      <p className="hidden max-w-[16rem] truncate text-xs text-muted-foreground lg:block">{cliente}</p>
+      <span
+        className="hidden max-w-[16rem] items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs text-muted-foreground lg:inline-flex"
+        title={cliente}
+      >
+        <Building2 aria-hidden className="h-3.5 w-3.5 shrink-0" />
+        <span className="truncate">{cliente}</span>
+      </span>
 
       <Apariencia />
 

@@ -28,7 +28,7 @@ export function SegmentedControl({
         {etiqueta}
       </span>
 
-      <div className="inline-flex rounded-md border border-border bg-surface p-0.5">
+      <div className="inline-flex h-9 items-center rounded-md border border-border bg-surface p-0.5">
         {opciones.map((opcion) => {
           const activa = opcion.valor === valor
 
@@ -40,7 +40,8 @@ export function SegmentedControl({
               aria-checked={activa}
               onClick={() => onCambiar(opcion.valor)}
               className={cn(
-                "rounded px-2.5 py-1 text-xs transition-colors",
+                "inline-flex h-7 items-center rounded px-3 text-xs transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 activa
                   ? "bg-primary text-primary-fg"
                   : "text-muted-foreground hover:text-foreground",

@@ -1,19 +1,19 @@
 import type { Metadata } from "next"
-import { PlaceholderModule } from "@/components/shell/placeholder-module"
+import { redirect } from "next/navigation"
+
+import { PantallaCorrecciones } from "@/components/correcciones/pantalla-correcciones"
+import { cargarPantallaCorrecciones } from "@/lib/actions/correcciones"
 
 export const metadata: Metadata = { title: "Correcciones" }
 
 /**
- * Placeholder declarado. Se sustituye por el CRUD de su módulo; al hacerlo, su
- * fila en `submodulos` pasa a disponible y el chip del menú lo dice sin código.
+ * CORRECCIONES — la página solo carga y monta (Regla 1 de la anatomía).
+ *
+ * ⚠️ Sin `ver` en la ruta, al sumidero: una bandeja vacía parecería «no hay
+ *    correcciones» y sería mentira. El trabajador ve solo lo propio por RLS.
  */
-export default function CorreccionesPage() {
-  return (
-    <PlaceholderModule
-      nombre="Correcciones"
-      modulo="Incidencias"
-      href="/dashboard/correcciones"
-      estado="planificado"
-    />
-  )
+export default async function CorreccionesPage() {
+  const resultado = await cargarPantallaCorrecciones()
+  if (!resultado.ok) redirect("/dashboard/sin-acceso")
+  return <PantallaCorrecciones datos={resultado.data} />
 }

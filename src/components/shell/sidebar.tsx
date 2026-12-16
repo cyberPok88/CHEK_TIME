@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { PanelLeftClose, PanelLeftOpen, X } from "lucide-react"
+import { PanelLeftClose, X } from "lucide-react"
 import { iconoDeEspacio } from "@/config/icon-map"
 import { NavGroup } from "./nav/nav-group"
 import { NavItem } from "./nav/nav-item"
@@ -91,39 +92,65 @@ export function Sidebar({ grupos, totalPantallas }: { grupos: NavGrupo[]; totalP
         )}
       >
         <div className="flex h-14 items-center gap-2 border-b border-border px-3">
-          <Link
-            href="/dashboard"
-            onClick={cerrarDrawer}
-            className={cn(
-              "text-sm font-semibold tracking-tight text-primary",
-              colapsado && "md:hidden",
-            )}
-          >
-            ChekTime
-          </Link>
+          {colapsado ? (
+            /*
+             * En el rail el reloj es la marca Y el botón que expande: en 64 px no
+             * caben el wordmark + un botón de panel. El reloj solo se ve aquí.
+             */
+            <button
+              type="button"
+              onClick={alternarRail}
+              aria-label="Expandir el menú"
+              title="Expandir el menú"
+              className="mx-auto flex h-9 w-9 items-center justify-center rounded-md text-foreground hover:bg-hover-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Image
+                src="/img/RELOJICON.png"
+                alt=""
+                width={2000}
+                height={2000}
+                sizes="36px"
+                className="h-9 w-auto dark:invert"
+              />
+            </button>
+          ) : (
+            <>
+              <Link
+                href="/dashboard"
+                onClick={cerrarDrawer}
+                className="flex min-w-0 items-center gap-2 text-foreground"
+              >
+                <span className="text-2xl font-bold leading-none tracking-tight">ChekTime</span>
+                <Image
+                  src="/img/RELOJICON.png"
+                  alt=""
+                  width={2000}
+                  height={2000}
+                  sizes="36px"
+                  className="h-9 w-auto shrink-0 dark:invert"
+                />
+              </Link>
 
-          <button
-            type="button"
-            onClick={alternarRail}
-            aria-label={colapsado ? "Expandir el menú" : "Plegar el menú"}
-            title={colapsado ? "Expandir el menú" : "Plegar el menú"}
-            className="ml-auto hidden h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover-background hover:text-foreground md:flex"
-          >
-            {colapsado ? (
-              <PanelLeftOpen aria-hidden className="h-4 w-4" />
-            ) : (
-              <PanelLeftClose aria-hidden className="h-4 w-4" />
-            )}
-          </button>
+              <button
+                type="button"
+                onClick={alternarRail}
+                aria-label="Plegar el menú"
+                title="Plegar el menú"
+                className="ml-auto hidden h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover-background hover:text-foreground md:flex"
+              >
+                <PanelLeftClose aria-hidden className="h-4 w-4" />
+              </button>
 
-          <button
-            type="button"
-            onClick={cerrarDrawer}
-            aria-label="Cerrar el menú"
-            className="ml-auto flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover-background md:hidden"
-          >
-            <X aria-hidden className="h-4 w-4" />
-          </button>
+              <button
+                type="button"
+                onClick={cerrarDrawer}
+                aria-label="Cerrar el menú"
+                className="ml-auto flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover-background md:hidden"
+              >
+                <X aria-hidden className="h-4 w-4" />
+              </button>
+            </>
+          )}
         </div>
 
         <nav className={cn("flex-1 overflow-y-auto p-2", CLASES_SCROLL)}>

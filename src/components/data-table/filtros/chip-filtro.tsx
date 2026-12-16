@@ -26,7 +26,7 @@ export function ChipFiltro({
       <button
         type="button"
         onClick={onQuitar}
-        className="rounded-full p-0.5 text-muted-foreground transition-colors hover:text-foreground"
+        className="rounded-full p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
       >
         <X aria-hidden className="h-3 w-3" />
         <span className="sr-only">Quitar filtro</span>

@@ -187,7 +187,7 @@ export function ModalEmpleado({
         aria-labelledby="empleado-titulo"
         onClick={(evento) => evento.stopPropagation()}
         onSubmit={guardar}
-        className="my-4 w-full max-w-xl overflow-hidden rounded-lg border border-border bg-surface-overlay shadow-2xl"
+        className="my-4 max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-lg border border-border bg-surface-overlay shadow-2xl"
       >
         {/* La barra de acento y el eyebrow dicen de qué módulo es el modal aunque la
             página de fondo sea otra. */}

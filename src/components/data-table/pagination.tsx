@@ -40,6 +40,7 @@ export function Pagination({
           onClick={() => onCambiar(actual - 1)}
           disabled={actual <= 1}
           aria-label="Página anterior"
+          className="h-8 w-8"
         >
           <ChevronLeft aria-hidden className="h-4 w-4" />
         </Button>
@@ -52,7 +53,11 @@ export function Pagination({
             onClick={() => onCambiar(numero)}
             aria-current={numero === actual ? "page" : undefined}
             aria-label={`Página ${numero}`}
-            className={cn("text-xs tabular-nums", numero === actual && "font-semibold")}
+            className={cn(
+              "h-8 w-8 text-xs tabular-nums",
+              numero === actual &&
+                "border-primary/40 bg-primary-bg font-semibold text-primary hover:bg-primary-bg/80",
+            )}
           >
             {numero}
           </Button>
@@ -64,6 +69,7 @@ export function Pagination({
           onClick={() => onCambiar(actual + 1)}
           disabled={actual >= paginas}
           aria-label="Página siguiente"
+          className="h-8 w-8"
         >
           <ChevronRight aria-hidden className="h-4 w-4" />
         </Button>

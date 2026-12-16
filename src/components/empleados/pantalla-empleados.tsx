@@ -15,6 +15,7 @@ import { ModalVigencia } from "@/components/empleados/modal-vigencia"
 import { PanelHuerfanas } from "@/components/empleados/panel-huerfanas"
 import type { AccionVigencia } from "@/components/empleados/lista-vigencias"
 import { archivarEmpleado, archivarVigencia, cambiarEstadoEmpleado } from "@/lib/actions/empleados"
+import { vincularHuerfanas } from "@/lib/actions/marcajes"
 import { useRegistrarAcciones } from "@/lib/stores/acciones-pagina-store"
 import {
   FILTROS_EMPLEADO_VACIOS,
@@ -232,8 +233,8 @@ export function PantallaEmpleados({ datos }: { datos: DatosPantallaEmpleados }) 
       />
 
       {/* Superficie 7 (canon): el reloj ya manda checadas de gente que no está en el padrón.
-          La app lo dice y propone el alta con el número del equipo. No liga lo ya marcado ni
-          genera marcajes — eso es la vinculación retroactiva de la 1.3. */}
+          La app lo dice y propone el alta con el número del equipo. El alta que nace aquí
+          liga lo ya marcado y materializa sus marcajes (vincularHuerfanas, 1.3 · RN-6). */}
       <PanelHuerfanas
         huerfanas={datos.huerfanas}
         numerosEnPadron={datos.empleados.map((fila) => fila.numero_empleado)}
@@ -301,9 +302,28 @@ export function PantallaEmpleados({ datos }: { datos: DatosPantallaEmpleados }) 
             setSugerencia(null)
           }}
           onGuardado={(aviso) => {
+            const numero = sugerencia?.numero ?? null
             setModal(null)
             setSugerencia(null)
-            refrescar(aviso)
+            // 1.3 (RN-6): el alta que nace de una checada huérfana liga TODAS las checadas
+            // previas del número y materializa sus marcajes en la misma transacción.
+            if (!numero) {
+              refrescar(aviso)
+              return
+            }
+            void (async () => {
+              const vinculacion = await vincularHuerfanas({
+                numero,
+                origen: "alta",
+                confirmado: true,
+              })
+              if (!vinculacion.ok) {
+                toast.error(vinculacion.error)
+                refrescar(aviso)
+                return
+              }
+              refrescar(`${aviso} ${vinculacion.aviso}`)
+            })()
           }}
         />
       )}

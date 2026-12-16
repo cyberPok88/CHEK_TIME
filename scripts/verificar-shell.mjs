@@ -89,7 +89,86 @@ const toolbar = fs
   .replace(/^[ \t]*\/\/.*$/gm, "")
 const sinBarra = []
 const declaradaEnBarra = (href) =>
-  new RegExp(`"${href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\s*:`).test(toolbar)
+  new RegExp(`"${href.replace(/[.*+?^${}()|[\]\\]/g, "\\<!-- BLOQUE 4 Y 5 SE ANEXAN EN EL MISMO ARCHIVO -->")}"\\s*:`).test(toolbar)
+
+// 1.3: la barra de Marcajes declara sus dos botones (comparten `editar` en el RBAC, con
+// id propio para que la pantalla les dé manejadores distintos) y ya no ofrece crear/exportar.
+const barraMarcajes =
+  /"\/dashboard\/marcajes"\s*:\s*\[([\s\S]*?)\n  \]/.exec(toolbar)?.[1] ?? ""
+check(
+  "marcajes declara Conciliar padrón",
+  "si",
+  /label:\s*"Conciliar padrón"/.test(barraMarcajes) ? "si" : "no",
+)
+check(
+  "marcajes no ofrece crear ni exportar",
+  "si",
+  !/accion:\s*"(crear|exportar)"/.test(barraMarcajes) ? "si" : "no",
+)
+
+// 1.2: la barra de Turnos ofrece «Nuevo turno» (sin «Editar»: la edición es por fila) y
+// la de Programación ofrece «Asignar turno». La barra es por ruta; los botones con id
+// `crear` los enciende cada pantalla al registrar su manejador.
+const barraTurnos =
+  /"\/dashboard\/turnos"\s*:\s*\[([\s\S]*?)\n  \]/.exec(toolbar)?.[1] ?? ""
+check(
+  "turnos declara Nuevo turno",
+  "si",
+  /label:\s*"Nuevo turno"/.test(barraTurnos) ? "si" : "no",
+)
+check(
+  "turnos no ofrece editar en la barra",
+  "si",
+  !/accion:\s*"editar"/.test(barraTurnos) ? "si" : "no",
+)
+const barraProgramacion =
+  /"\/dashboard\/programacion"\s*:\s*\[([\s\S]*?)\n  \]/.exec(toolbar)?.[1] ?? ""
+check(
+  "programación declara Asignar turno",
+  "si",
+  /label:\s*"Asignar turno"/.test(barraProgramacion) ? "si" : "no",
+)
+
+// 1.5: la barra de Cálculo y cortes solo declara «Abrir corte»; el cierre y la
+// anulación viven en la fila/modal, y «Exportar» sigue en la 1.6.
+const barraCortes =
+  /"\/dashboard\/cortes"\s*:\s*\[([\s\S]*?)\n  \]/.exec(toolbar)?.[1] ?? ""
+check(
+  "cortes declara Abrir corte",
+  "si",
+  /label:\s*"Abrir corte"/.test(barraCortes) ? "si" : "no",
+)
+check(
+  "cortes no ofrece cerrar ni exportar en la barra",
+  "si",
+  !/accion:\s*"(cerrar|exportar)"/.test(barraCortes) ? "si" : "no",
+)
+
+
+// 1.7: Dispositivos reemplaza a Canales. La barra solo declara el alta; la
+// página placeholder vieja ya no existe.
+const barraDispositivos =
+  /"\/dashboard\/dispositivos"\s*:\s*\[([\s\S]*?)\n  \]/.exec(toolbar)?.[1] ?? ""
+check(
+  "dispositivos declara Nuevo dispositivo",
+  "si",
+  /label:\s*"Nuevo dispositivo"/.test(barraDispositivos) ? "si" : "no",
+)
+check(
+  "dispositivos no ofrece editar en la barra",
+  "si",
+  !/accion:\s*"editar"/.test(barraDispositivos) ? "si" : "no",
+)
+check(
+  "la barra de canales ya no existe",
+  "si",
+  !/"\/dashboard\/canales"\s*:/.test(toolbar) ? "si" : "no",
+)
+check(
+  "la página vieja /dashboard/canales ya no existe",
+  "no",
+  fs.existsSync(path.join(RAIZ, "src/app/dashboard/canales/page.tsx")) ? "si" : "no",
+)
 
 for (const fila of filas) {
   const archivo = path.join(RAIZ, "src/app", fila.href, "page.tsx")
@@ -166,3 +245,4 @@ check("PALETAS se declara en un solo archivo", "1", duenos.length)
 
 console.log(`\n${mal === 0 ? "SHELL: " + ok + " OK" : "SHELL: " + ok + " OK, " + mal + " FALLO"}\n`)
 process.exit(mal === 0 ? 0 : 1)
+
